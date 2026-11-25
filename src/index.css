@@ -1,4 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
 
 /* Cargill "Requests" theme: warm off-white canvas, white bordered cards, compact tables,
    blue record links, Cargill-green accents and soft status pills. */
