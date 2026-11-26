@@ -1,7 +1,6 @@
 
 import { createBrowserRouter, Navigate } from 'react-router-dom';
 import Login from './pages/Login';
-import { createBrowserRouter, Navigate } from 'react-router-dom';
 import ProtectedRoutes from './components/ProtectedRoutes';
 import GlobalLayout from './components/GlobalLayout';
 import AuthRoute from './components/AuthRoute';
@@ -13,7 +12,8 @@ import Users from './pages/settings/Users';
 
 export const routes = createBrowserRouter([
   { path: '/login', element: <Login /> },
-  {
+ 
+  { 
     path: '/',
     element: (
       <AuthRoute>
@@ -21,17 +21,17 @@ export const routes = createBrowserRouter([
       </AuthRoute>
     ),
     children: [
-      ...APPS.map((app) => ({
-        path: `app/${app.id}`,
+      {
+        path: 'app/rosario',
         element: (
-          <AuthRoute requireApp={app.id}>
+          <AuthRoute requireApp="rosario">
             <AppLayout />
           </AuthRoute>
         ),
         children: [
           { index: true, element: <Navigate to="invoices" replace /> },
           {
-            element: <ProtectedRoutes roles={["user"]} />,
+            element: <ProtectedRoutes roles={['user']} />,
             children: [
               { path: 'invoices', element: <InvoiceList /> },
               { path: 'invoices/:invoiceId', element: <InvoiceDetails /> },
@@ -46,8 +46,59 @@ export const routes = createBrowserRouter([
             ),
           },
         ],
-      })),
-
+      },
+      {
+        path: 'app/freight',
+        element: (
+          <AuthRoute requireApp="freight">
+            <AppLayout />
+          </AuthRoute>
+        ),
+        children: [
+          { index: true, element: <Navigate to="invoices" replace /> },
+          {
+            element: <ProtectedRoutes roles={['user']} />,
+            children: [
+              { path: 'invoices', element: <InvoiceList /> },
+              { path: 'invoices/:invoiceId', element: <InvoiceDetails /> },
+            ],
+          },
+          {
+            path: 'team',
+            element: (
+              <AuthRoute requireAdmin>
+                <TeamAssignment />
+              </AuthRoute>
+            ),
+          },
+        ],
+      },
+      {
+        path: 'app/latam',
+        element: (
+          <AuthRoute requireApp="latam">
+            <AppLayout />
+          </AuthRoute>
+        ),
+        children: [
+          { index: true, element: <Navigate to="invoices" replace /> },
+          {
+            element: <ProtectedRoutes roles={['user']} />,
+            children: [
+              { path: 'invoices', element: <InvoiceList /> },
+              { path: 'invoices/:invoiceId', element: <InvoiceDetails /> },
+            ],
+          },
+          {
+            path: 'team',
+            element: (
+              <AuthRoute requireAdmin>
+                <TeamAssignment />
+              </AuthRoute>
+            ),
+          },
+        ],
+      },
       {
         path: 'settings',
         element: <AuthRoute requireAdmin />,
