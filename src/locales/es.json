@@ -118,5 +118,11 @@
   "emailAttachments": "Adjuntos",
   "showInPreview": "Mostrar en la vista previa del PDF",
   "readOnly": "Solo lectura",
-  "process": "Proceso"
+  "process": "Proceso",
+  "filter": "Filtrar",
+  "filters": "Filtros",
+  "reset": "Restablecer",
+  "applyFilter": "Aplicar filtro",
+  "close": "Cerrar",
+  "frpMenuApps": "Aplicaciones FRP"
 }

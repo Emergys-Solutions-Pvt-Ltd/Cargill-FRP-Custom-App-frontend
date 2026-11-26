@@ -35,12 +35,6 @@
   /* shadcn color variables (--background, --primary, ...) are set from src/constants/colors.js in main.jsx */
 }
 
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
 body {
   font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
   font-size: 14px;
@@ -1356,6 +1350,7 @@ th.sortable-header:hover {
   --color-pending-foreground: var(--pending-foreground);
   --color-included: var(--included);
   --color-approved: var(--approved);
+  --color-overlay: var(--overlay);
   --color-accent-foreground: var(--accent-foreground);
   --color-accent: var(--accent);
   --color-muted-foreground: var(--muted-foreground);

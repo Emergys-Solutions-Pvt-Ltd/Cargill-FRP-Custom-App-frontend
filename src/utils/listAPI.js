@@ -1,5 +1,5 @@
 import { apiClient } from '../services/network.service.js';
-import {ApiConfig} from './configAPI.js';
+import ApiConfig from './configAPI.js';
 
 export const login = async () => {
   try {

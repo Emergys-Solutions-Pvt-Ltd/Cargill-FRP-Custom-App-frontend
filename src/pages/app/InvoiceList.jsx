@@ -1,24 +1,28 @@
 import React, { useState, useEffect, useContext } from 'react';
 import { useNavigate, useOutletContext } from 'react-router-dom';
-import { Eye, Search, Filter } from 'lucide-react';
+import { Eye, Search } from 'lucide-react';
 import { apiClient } from '../../services/network.service';
 import { LanguageContext } from '../../context/LanguageContext';
 import { useStatuses } from '../../services/statuses';
 import { useSortedRows } from '../../hooks/useSortedRows';
 import SortableHeader from '../../components/SortableHeader';
 import Pager from '../../components/Pager';
+import FilterPanel from '../../components/common/FilterPanel';
+// TODO: swap for the shared Button component once it is available
+import { Button } from '@/components/ui/button';
+import { FilterAltIcon } from '@/components/icons';
 
-/** Invoices of one app: search, status filter, paging (server side) and column sorting (local). Read only. */
+/** Invoices of one app: search, filter panel, paging (server side) and column sorting (local). Read only. */
 const InvoiceList = () => {
   const { appId } = useOutletContext();
   const navigate = useNavigate();
   const { t } = useContext(LanguageContext);
-  const { statuses, statusLabel, statusBadge } = useStatuses();
+  const { statusLabel, statusBadge } = useStatuses();
 
   const [searchQuery, setSearchQuery] = useState('');
-  const [statusFilter, setStatusFilter] = useState('ALL');
   const [page, setPage] = useState(1);
   const [limit, setLimit] = useState(5);
+  const [isFilterOpen, setIsFilterOpen] = useState(false);
 
   const [invoices, setInvoices] = useState([]);
   const [totalItems, setTotalItems] = useState(0);
@@ -32,7 +36,7 @@ const InvoiceList = () => {
       setLoading(true);
       try {
         const response = await apiClient.get(`/apps/${appId}/invoices`, {
-          params: { search: searchQuery, status: statusFilter, page, limit }
+          params: { search: searchQuery, page, limit }
         });
         setInvoices(response.data.data);
         setTotalItems(response.data.totalItems);
@@ -44,13 +48,13 @@ const InvoiceList = () => {
       }
     }, 250);
     return () => clearTimeout(timer);
-  }, [appId, searchQuery, statusFilter, page, limit]);
+  }, [appId, searchQuery, page, limit]);
 
   const openInvoice = (id) => navigate(`/app/${appId}/invoices/${id}`);
 
   return (
     <div>
-      {/* Toolbar: search + status filter */}
+      {/* Toolbar: search + filter panel button */}
       <div className="flex-between" style={{ marginBottom: '1.25rem', gap: '1rem', flexWrap: 'wrap' }}>
         <div style={{ position: 'relative', flex: '1', minWidth: '260px' }}>
           <input
@@ -64,22 +68,14 @@ const InvoiceList = () => {
           <Search size={18} color="var(--text-secondary)" style={{ position: 'absolute', left: '0.8rem', top: '50%', transform: 'translateY(-50%)' }} />
         </div>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-          <Filter size={18} color="var(--text-secondary)" />
-          <select
-            className="input-field"
-            value={statusFilter}
-            onChange={(e) => { setStatusFilter(e.target.value); setPage(1); }}
-            style={{ width: '160px' }}
-          >
-            <option value="ALL">{t('allStatuses')}</option>
-            {statuses.map((s) => (
-              <option key={s.code} value={s.code}>{statusLabel(s.code)}</option>
-            ))}
-          </select>
-        </div>
+        <Button variant="outline" className="bg-card" onClick={() => setIsFilterOpen(true)}>
+          <FilterAltIcon />
+          {t('filter')}
+        </Button>
       </div>
 
+      {/* Filter fields will be added here; for now the panel is empty */}
+      <FilterPanel open={isFilterOpen} onOpenChange={setIsFilterOpen} onApply={() => setIsFilterOpen(false)} />
       <div className="table-container">
         <table>
           <thead>

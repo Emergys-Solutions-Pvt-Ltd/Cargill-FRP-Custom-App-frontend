@@ -24,6 +24,7 @@ const palette = {
   statusIncludedSurface: '#EDE9FE',
   statusApprovedSurface: '#E1EFFE',
   statusDestructive: '#E02424',
+  overlayBackdrop: '#000000', // not in Figma: shadcn's built-in overlay color
 };
 
 export const colors = {
@@ -66,6 +67,7 @@ export const colors = {
   'pending-foreground': palette.statusPendingText,
   included: palette.statusIncludedSurface,
   approved: palette.statusApprovedSurface,
+  overlay: palette.overlayBackdrop,
 
   // Legacy stylesheet uses rgba(var(--primary-rgb), alpha) for tinted primary backgrounds
   'primary-rgb': hexToRgbChannels(palette.brandPrimary),

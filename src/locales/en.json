@@ -118,5 +118,11 @@
   "emailAttachments": "Attachments",
   "showInPreview": "Show in PDF preview",
   "readOnly": "Read only",
-  "process": "Process"
+  "process": "Process",
+  "filter": "Filter",
+  "filters": "Filters",
+  "reset": "Reset",
+  "applyFilter": "Apply Filter",
+  "close": "Close",
+  "frpMenuApps": "FRP Menu Apps"
 }
