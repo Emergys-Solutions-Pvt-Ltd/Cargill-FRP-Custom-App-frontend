@@ -3,6 +3,9 @@ import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.jsx'
 import { colors } from './constants/colors'
+import { LanguageProvider } from './context/LanguageContext'
+import ErrorBoundary from './components/error/ErrorBoundary'
+import { AuthProvider } from './context/AuthContext'
 
 // Expose the color constants as CSS variables for the Tailwind / shadcn theme
 Object.entries(colors).forEach(([name, value]) =>
@@ -11,6 +14,13 @@ Object.entries(colors).forEach(([name, value]) =>
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <App />
+    <LanguageProvider>
+      <ErrorBoundary>
+          <AuthProvider>
+            <App />
+            <ToastContainer />
+          </AuthProvider>
+      </ErrorBoundary>
+    </LanguageProvider>
   </StrictMode>,
 )
