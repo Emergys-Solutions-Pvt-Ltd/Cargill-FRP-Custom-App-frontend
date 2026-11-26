@@ -1,33 +1,38 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
 
 /* Cargill "Requests" theme: warm off-white canvas, white bordered cards, compact tables,
    blue record links, Cargill-green accents and soft status pills. */
 :root {
-  --primary-rgb: 22, 122, 60;            /* Cargill green */
-  --primary-color: rgb(var(--primary-rgb));
-  --primary-hover: #11612f;
-  --link-color: #2563eb;
-  --bg-color: #fbf9f5;
-  --card-bg: #ffffff;
-  --sidebar-bg: #ffffff;
-  --header-bg: #ffffff;
-  --text-primary: #1f2328;
-  --text-secondary: #6b6b6b;
-  --text-muted: #8a8a8a;
-  --border-color: #e6e3dd;
-  --border-strong: #d6d3cc;
-  --danger-color: #c0392b;
-  --success-color: #16a34a;
-  --panel-bg: #ffffff;
-  --input-bg: #ffffff;
-  --table-header-bg: #ffffff;
-  --table-row-hover: #faf8f4;
+  /* Legacy variables, mapped to the tokens from src/constants/colors.js */
+  --primary-color: var(--primary);
+  --primary-hover: var(--brand-dark); /* temporary until Figma hover color is provided */
+  --link-color: var(--link);
+  --bg-color: var(--background);
+  --card-bg: var(--card);
+  --sidebar-bg: var(--sidebar);
+  --header-bg: var(--card);
+  --text-primary: var(--foreground);
+  --text-secondary: var(--muted-foreground);
+  --text-muted: var(--disabled);
+  --border-color: var(--border);
+  --border-strong: var(--input);
+  --danger-color: var(--destructive);
+  --success-color: var(--success);
+  --panel-bg: var(--card);
+  --input-bg: var(--card);
+  --table-header-bg: var(--muted);
+  --table-row-hover: var(--secondary);
   --bg-gradient: none;
   --shadow-sm: 0 1px 2px rgba(31, 35, 40, 0.04);
-  --radius: 10px;
+  --radius: 0.625rem;
   --radius-sm: 6px;
   --header-height: 56px;
+  /* shadcn color variables (--background, --primary, ...) are set from src/constants/colors.js in main.jsx */
 }
 
 * {
@@ -39,7 +44,7 @@
 body {
   font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
   font-size: 14px;
-  line-height: 1.45;
+  line-height: 1.5;
   background-color: var(--bg-color);
   color: var(--text-primary);
   min-height: 100vh;
@@ -1322,4 +1327,66 @@ th.sortable-header:hover {
 @media (max-width: 600px) {
   .email-meta { flex-wrap: wrap; }
   .email-date { width: 100%; padding-left: calc(34px + 0.75rem); }
+}
+
+@theme inline {
+  /* Disable Tailwind's built-in palette: only the Figma tokens below (from colors.js) exist */
+  --color-*: initial;
+  --font-heading: var(--font-sans);
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-success: var(--success);
+  --color-link: var(--link);
+  --color-brand-dark: var(--brand-dark);
+  --color-heading: var(--heading);
+  --color-metadata: var(--metadata);
+  --color-disabled: var(--disabled);
+  --color-pending: var(--pending);
+  --color-pending-foreground: var(--pending-foreground);
+  --color-included: var(--included);
+  --color-approved: var(--approved);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
 }
