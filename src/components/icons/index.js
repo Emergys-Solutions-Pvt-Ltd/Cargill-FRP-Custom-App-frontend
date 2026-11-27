@@ -29,6 +29,7 @@ export {
   ReceiptText as ReceiptLongIcon,
   History as HistoryIcon,
   // Used in the app but not on the Figma icon sheet
+  Plus as AddIcon,
   X as CloseIcon,
   Search as SearchIcon,
 } from 'lucide-react';

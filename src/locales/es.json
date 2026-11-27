@@ -126,5 +126,14 @@
   "close": "Cerrar",
   "frpMenuApps": "Aplicaciones FRP",
   "add": "Agregar",
-  "confirmDeleteSelectedUser": "¿Está seguro de que desea eliminar el usuario seleccionado?"
+  "confirmDeleteSelectedUser": "¿Está seguro de que desea eliminar el usuario seleccionado?",
+  "userRole": "Rol de usuario",
+  "email": "Correo electrónico",
+  "mobileNumber": "Número de móvil",
+  "enter": "Ingresar",
+  "select": "Seleccionar",
+  "roleUser": "Usuario",
+  "roleAdmin": "Administrador",
+  "addUser": "Agregar usuario",
+  "save": "Guardar"
 }

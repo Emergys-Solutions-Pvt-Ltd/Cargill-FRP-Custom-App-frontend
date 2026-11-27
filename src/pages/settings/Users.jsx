@@ -1,117 +1,16 @@
-import React, { useState, useEffect, useContext, useRef } from 'react';
-import { Search, Plus, Pencil, Trash2, CheckCircle, AlertCircle } from 'lucide-react';
+import React, { useState, useEffect, useContext } from 'react';
+import { Search, Pencil, Trash2, CheckCircle, AlertCircle } from 'lucide-react';
+import { AddIcon } from '@/components/icons';
+import Button from '@/components/common/Button';
 import { apiClient } from '../../services/network.service';
 import { AuthContext } from '../../context/AuthContext';
 import { LanguageContext } from '../../context/LanguageContext';
 import { useSortedRows } from '../../hooks/useSortedRows';
 import { APPS } from '../../utils/appHelper';
-import Modal from '../../components/common/Modal';
 import ConfirmDialog from '../../components/common/ConfirmDialog';
+import UserFormModal from '../../components/users/UserFormModal';
 import Pager from '../../components/Pager';
 import SortableHeader from '../../components/SortableHeader';
-
-const EMPTY_FORM = { name: '', email: '', role: 'User', status: 'Active', assignedApps: [] };
-
-/** Create / edit user form (name, email, role, status, accessible apps). */
-const UserFormModal = ({ user, onClose, onSaved }) => {
-  const { t } = useContext(LanguageContext);
-  const isEdit = !!user;
-  const [form, setForm] = useState(
-    isEdit
-      ? { name: user.name, email: user.email, role: user.role, status: user.status, assignedApps: user.assignedApps || [] }
-      : { ...EMPTY_FORM, assignedApps: ['GP'] }
-  );
-  const [saving, setSaving] = useState(false);
-  const [error, setError] = useState('');
-  const formRef = useRef(null);
-
-  const toggleApp = (appId) =>
-    setForm((prev) => ({
-      ...prev,
-      assignedApps: prev.assignedApps.includes(appId)
-        ? prev.assignedApps.filter((id) => id !== appId)
-        : [...prev.assignedApps, appId]
-    }));
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    setSaving(true);
-    setError('');
-    try {
-      const payload = { name: form.name, email: form.email, role: form.role, assignedApps: form.assignedApps };
-      const response = isEdit
-        ? await apiClient.put(`/users/${user.id}`, { ...payload, status: form.status })
-        : await apiClient.post('/users', payload);
-      onSaved(response.data.data, isEdit);
-    } catch (err) {
-      setError(err.response?.data?.message || (isEdit ? 'Failed to update user' : 'Failed to create user'));
-    } finally {
-      setSaving(false);
-    }
-  };
-
-  return (
-    <Modal
-      open
-      onOpenChange={(isOpen) => !isOpen && onClose()}
-      title={isEdit ? t('editUser', 'Edit User') : t('addNewPlatformUser')}
-      confirmLabel={isEdit ? t('saveChanges', 'Save Changes') : t('createUser')}
-      onConfirm={() => formRef.current?.requestSubmit()}
-      isConfirmDisabled={saving}
-    >
-      {error && <div className="form-error"><AlertCircle size={15} /> {error}</div>}
-      <form ref={formRef} onSubmit={handleSubmit}>
-        <div className="input-group">
-          <label>{t('userFullName')}</label>
-          <input type="text" className="input-field" placeholder="e.g. Maria Corvalan" value={form.name}
-            onChange={(e) => setForm({ ...form, name: e.target.value })} required />
-        </div>
-        <div className="input-group">
-          <label>{t('cargillEmail')}</label>
-          <input type="email" className="input-field" placeholder="e.g. maria_corvalan@cargill.com" value={form.email}
-            onChange={(e) => setForm({ ...form, email: e.target.value })} required />
-        </div>
-        <div className="form-grid">
-          <div className="input-group">
-            <label>{t('globalRole')}</label>
-            <select className="input-field" value={form.role} onChange={(e) => setForm({ ...form, role: e.target.value })}>
-              <option value="User">User</option>
-              <option value="Admin">Admin</option>
-            </select>
-          </div>
-          {isEdit && (
-            <div className="input-group">
-              <label>{t('status')}</label>
-              <select className="input-field" value={form.status} onChange={(e) => setForm({ ...form, status: e.target.value })}>
-                <option value="Active">Active</option>
-                <option value="Suspended">Suspended</option>
-              </select>
-            </div>
-          )}
-        </div>
-
-        <div className="input-group" style={{ marginBottom: 0 }}>
-          <label>{t('assignAccessibleApps', 'Assign Accessible App(s)')}</label>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
-            {APPS.map((app) => {
-              const checked = form.assignedApps.includes(app.id);
-              return (
-                <label key={app.id} className={`choice-row ${checked ? 'checked' : ''}`}>
-                  <input type="checkbox" checked={checked} onChange={() => toggleApp(app.id)} />
-                  <span style={{ flex: 1 }}>{t(app.nameKey, app.name)}</span>
-                  <span className={`badge ${checked ? 'badge-success' : 'badge-neutral'}`}>
-                    {checked ? t('granted', 'Granted') : t('noAccess', 'No Access')}
-                  </span>
-                </label>
-              );
-            })}
-          </div>
-        </div>
-
-      </form>
-    </Modal>
-  );
-};
 
 /** Admin > Users: list of platform users with Create / Edit / Delete and Suspend / Activate. */
 const Users = () => {
@@ -134,8 +33,8 @@ const Users = () => {
   const { sorted: sortedUsers, sort } = useSortedRows(users);
 
   const [toast, setToast] = useState(null); // { message, isError }
-  const [editing, setEditing] = useState(null); // null | user (Edit form, old modal)
-  const [isAddUserOpen, setIsAddUserOpen] = useState(false); // Add User (new common Modal)
+  const [editing, setEditing] = useState(null); // user being edited (opens the user modal in Edit mode)
+  const [isAddUserOpen, setIsAddUserOpen] = useState(false); // opens the user modal in Add mode
   const [deleting, setDeleting] = useState(null);
   const [togglingUserId, setTogglingUserId] = useState(null);
 
@@ -177,15 +76,16 @@ const Users = () => {
     }
   };
 
-  const handleSaved = (saved, isEdit) => {
+  // UI only for now: the edited values replace the user in the list (nothing is sent to the backend yet)
+  const handleUserSaved = (updatedUser) => {
+    setUsers((prev) => prev.map((u) => (u.id === updatedUser.id ? updatedUser : u)));
+    showToast(`${updatedUser.name} ${t('updated', 'updated')}`);
+  };
+
+  const closeUserModal = (isOpen) => {
+    if (isOpen) return;
+    setIsAddUserOpen(false);
     setEditing(null);
-    if (isEdit) {
-      setUsers((prev) => prev.map((u) => (u.id === saved.id ? saved : u)));
-      showToast(`${saved.name} ${t('updated', 'updated')}`);
-    } else {
-      setReloadKey((k) => k + 1);
-      showToast(`${saved.name} ${t('created', 'created')}`);
-    }
   };
 
   const handleDelete = async () => {
@@ -209,9 +109,13 @@ const Users = () => {
               {toast.isError ? <AlertCircle size={13} /> : <CheckCircle size={13} />} {toast.message}
             </span>
           )}
-          <button className="btn btn-primary" onClick={() => setIsAddUserOpen(true)}>
-            <Plus size={15} /> {t('addNewUser')}
-          </button>
+          <Button
+            text={t('addUser')}
+            icon={<AddIcon />}
+            variant="outline"
+            color="success"
+            onClick={() => setIsAddUserOpen(true)}
+          />
         </div>
       </div>
 
@@ -321,16 +225,12 @@ const Users = () => {
         />
       </div>
 
-      {editing && (
-        <UserFormModal user={editing} onClose={() => setEditing(null)} onSaved={handleSaved} />
-      )}
-
-      {/* Add User form fields will go inside; for now the modal is empty */}
-      <Modal
-        open={isAddUserOpen}
-        onOpenChange={setIsAddUserOpen}
-        title={t('addNewUser')}
-        onConfirm={() => setIsAddUserOpen(false)}
+      <UserFormModal
+        key={editing?.id ?? 'new'}
+        open={isAddUserOpen || editing !== null}
+        onOpenChange={closeUserModal}
+        user={editing}
+        onSave={handleUserSaved}
       />
 
       {deleting && (

@@ -126,5 +126,14 @@
   "close": "Close",
   "frpMenuApps": "FRP Menu Apps",
   "add": "Add",
-  "confirmDeleteSelectedUser": "Are you sure you want to delete the selected user?"
+  "confirmDeleteSelectedUser": "Are you sure you want to delete the selected user?",
+  "userRole": "User Role",
+  "email": "Email",
+  "mobileNumber": "Mobile Number",
+  "enter": "Enter",
+  "select": "Select",
+  "roleUser": "User",
+  "roleAdmin": "Admin",
+  "addUser": "Add User",
+  "save": "Save"
 }
