@@ -3,8 +3,7 @@ import { AlertCircle } from 'lucide-react';
 import { LanguageContext } from '@/context/LanguageContext';
 import { Dialog, DialogClose, DialogContent, DialogTitle } from '@/components/ui/dialog';
 import { PersonRemoveIcon } from '@/components/icons';
-// TODO: swap for the shared Button component once it is available
-import { Button } from '@/components/ui/button';
+import Button from './Button';
 import Typography from './Typography';
 
 /**
@@ -50,20 +49,16 @@ const ConfirmDialog = ({ title, message, confirmLabel, onConfirm, onClose, icon:
           </div>
         )}
 
-        {/* Placeholder buttons styled after the Figma confirmation */}
         <div className="flex justify-center gap-3">
           <DialogClose asChild>
-            <Button variant="outline" className="border-border bg-card px-4 text-foreground" disabled={busy}>
-              {t('cancel')}
-            </Button>
+            <Button text={t('cancel')} variant="outline" color="cancel" disabled={busy} />
           </DialogClose>
           <Button
-            className="bg-destructive px-4 text-primary-foreground hover:bg-destructive/80"
+            text={busy ? t('working', 'Working...') : confirmLabel || t('delete', 'Delete')}
+            color="delete"
             onClick={handleConfirm}
             disabled={busy}
-          >
-            {busy ? t('working', 'Working...') : confirmLabel || t('delete', 'Delete')}
-          </Button>
+          />
         </div>
       </DialogContent>
     </Dialog>

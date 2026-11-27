@@ -2,8 +2,7 @@ import { useContext } from 'react';
 import { CloseIcon } from '@/components/icons';
 import { LanguageContext } from '@/context/LanguageContext';
 import { Dialog, DialogClose, DialogContent, DialogTitle } from '@/components/ui/dialog';
-// TODO: swap for the shared Button component once it is available
-import { Button } from '@/components/ui/button';
+import Button from './Button';
 import Typography from './Typography';
 
 // md = Figma size (fixed 620 x 520px); sm = confirmations; lg = wide read-only content (e.g. email preview)
@@ -46,30 +45,30 @@ const Modal = ({
             </Typography>
           </DialogTitle>
           <DialogClose asChild>
-            <Button variant="ghost" size="icon-sm" className="text-muted-foreground" aria-label={t('close')}>
-              <CloseIcon />
-            </Button>
+            <Button
+              icon={<CloseIcon />}
+              variant="outline"
+              color="cancel"
+              aria-label={t('close')}
+              className="size-8 gap-0 border-transparent p-0 text-muted-foreground"
+            />
           </DialogClose>
         </div>
 
         <div className="flex-1 overflow-y-auto px-6 py-4">{children}</div>
 
-        {/* Placeholder buttons styled after the Figma button family */}
         {onConfirm && (
           <div className="flex justify-end gap-3 border-t border-border px-6 py-4">
             <DialogClose asChild>
-              <Button size="lg" className="min-w-24 bg-muted-foreground text-primary-foreground hover:bg-muted-foreground/80">
-                {t('cancel')}
-              </Button>
+              <Button text={t('cancel')} color="disabled" className="min-w-24" />
             </DialogClose>
             <Button
-              size="lg"
-              className={`min-w-24 ${isDestructive ? 'bg-destructive text-primary-foreground hover:bg-destructive/80' : ''}`}
+              text={confirmLabel ?? t('add')}
+              color={isDestructive ? 'delete' : 'success'}
+              className="min-w-24"
               onClick={onConfirm}
               disabled={isConfirmDisabled}
-            >
-              {confirmLabel ?? t('add')}
-            </Button>
+            />
           </div>
         )}
       </DialogContent>

@@ -8,8 +8,7 @@ import { useSortedRows } from '../../hooks/useSortedRows';
 import SortableHeader from '../../components/SortableHeader';
 import Pager from '../../components/Pager';
 import FilterPanel from '../../components/common/FilterPanel';
-// TODO: swap for the shared Button component once it is available
-import { Button } from '@/components/ui/button';
+import Button from '@/components/common/Button';
 import { FilterAltIcon } from '@/components/icons';
 
 /** Invoices of one app: search, filter panel, paging (server side) and column sorting (local). Read only. */
@@ -68,14 +67,22 @@ const InvoiceList = () => {
           <Search size={18} color="var(--text-secondary)" style={{ position: 'absolute', left: '0.8rem', top: '50%', transform: 'translateY(-50%)' }} />
         </div>
 
-        <Button variant="outline" className="bg-card" onClick={() => setIsFilterOpen(true)}>
-          <FilterAltIcon />
-          {t('filter')}
-        </Button>
+        <Button
+          text={t('filter')}
+          icon={<FilterAltIcon />}
+          variant="outline"
+          color="cancel"
+          onClick={() => setIsFilterOpen(true)}
+        />
       </div>
 
-      {/* Filter fields will be added here; for now the panel is empty */}
-      <FilterPanel open={isFilterOpen} onOpenChange={setIsFilterOpen} onApply={() => setIsFilterOpen(false)} />
+      {/* Filter fields will be added here; until then the panel is empty and Apply Filter is disabled */}
+      <FilterPanel
+        open={isFilterOpen}
+        onOpenChange={setIsFilterOpen}
+        onApply={() => setIsFilterOpen(false)}
+        isApplyDisabled
+      />
       <div className="table-container">
         <table>
           <thead>
