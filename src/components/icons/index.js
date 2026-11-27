@@ -12,6 +12,7 @@ export {
   PanelLeftOpen as LeftPanelOpenFilledIcon, // Figma uses a filled variant; Lucide has outline only
   Table as TableIcon,
   User as PersonIcon,
+  UserMinus as PersonRemoveIcon,
   Funnel as FilterAltIcon,
   ScanEye as PreviewIcon,
   Maximize2 as OpenInFullIcon,

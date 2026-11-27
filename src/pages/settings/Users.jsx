@@ -1,12 +1,12 @@
-import React, { useState, useEffect, useContext } from 'react';
+import React, { useState, useEffect, useContext, useRef } from 'react';
 import { Search, Plus, Pencil, Trash2, CheckCircle, AlertCircle } from 'lucide-react';
 import { apiClient } from '../../services/network.service';
 import { AuthContext } from '../../context/AuthContext';
 import { LanguageContext } from '../../context/LanguageContext';
 import { useSortedRows } from '../../hooks/useSortedRows';
 import { APPS } from '../../utils/appHelper';
-import Modal from '../../components/Modal';
-import ConfirmDialog from '../../components/ConfirmDialog';
+import Modal from '../../components/common/Modal';
+import ConfirmDialog from '../../components/common/ConfirmDialog';
 import Pager from '../../components/Pager';
 import SortableHeader from '../../components/SortableHeader';
 
@@ -23,6 +23,7 @@ const UserFormModal = ({ user, onClose, onSaved }) => {
   );
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
+  const formRef = useRef(null);
 
   const toggleApp = (appId) =>
     setForm((prev) => ({
@@ -50,9 +51,16 @@ const UserFormModal = ({ user, onClose, onSaved }) => {
   };
 
   return (
-    <Modal title={isEdit ? t('editUser', 'Edit User') : t('addNewPlatformUser')} onClose={onClose} width={520}>
+    <Modal
+      open
+      onOpenChange={(isOpen) => !isOpen && onClose()}
+      title={isEdit ? t('editUser', 'Edit User') : t('addNewPlatformUser')}
+      confirmLabel={isEdit ? t('saveChanges', 'Save Changes') : t('createUser')}
+      onConfirm={() => formRef.current?.requestSubmit()}
+      isConfirmDisabled={saving}
+    >
       {error && <div className="form-error"><AlertCircle size={15} /> {error}</div>}
-      <form onSubmit={handleSubmit}>
+      <form ref={formRef} onSubmit={handleSubmit}>
         <div className="input-group">
           <label>{t('userFullName')}</label>
           <input type="text" className="input-field" placeholder="e.g. Maria Corvalan" value={form.name}
@@ -100,13 +108,6 @@ const UserFormModal = ({ user, onClose, onSaved }) => {
           </div>
         </div>
 
-        <div className="modal-actions">
-          <button type="button" className="btn btn-outline" onClick={onClose}>{t('cancel')}</button>
-          <button type="submit" className="btn btn-primary" disabled={saving}>
-            {isEdit ? <Pencil size={15} /> : <Plus size={15} />}
-            {isEdit ? t('saveChanges', 'Save Changes') : t('createUser')}
-          </button>
-        </div>
       </form>
     </Modal>
   );
@@ -133,7 +134,8 @@ const Users = () => {
   const { sorted: sortedUsers, sort } = useSortedRows(users);
 
   const [toast, setToast] = useState(null); // { message, isError }
-  const [editing, setEditing] = useState(null); // null | 'new' | user
+  const [editing, setEditing] = useState(null); // null | user (Edit form, old modal)
+  const [isAddUserOpen, setIsAddUserOpen] = useState(false); // Add User (new common Modal)
   const [deleting, setDeleting] = useState(null);
   const [togglingUserId, setTogglingUserId] = useState(null);
 
@@ -207,7 +209,7 @@ const Users = () => {
               {toast.isError ? <AlertCircle size={13} /> : <CheckCircle size={13} />} {toast.message}
             </span>
           )}
-          <button className="btn btn-primary" onClick={() => setEditing('new')}>
+          <button className="btn btn-primary" onClick={() => setIsAddUserOpen(true)}>
             <Plus size={15} /> {t('addNewUser')}
           </button>
         </div>
@@ -320,13 +322,21 @@ const Users = () => {
       </div>
 
       {editing && (
-        <UserFormModal user={editing === 'new' ? null : editing} onClose={() => setEditing(null)} onSaved={handleSaved} />
+        <UserFormModal user={editing} onClose={() => setEditing(null)} onSaved={handleSaved} />
       )}
+
+      {/* Add User form fields will go inside; for now the modal is empty */}
+      <Modal
+        open={isAddUserOpen}
+        onOpenChange={setIsAddUserOpen}
+        title={t('addNewUser')}
+        onConfirm={() => setIsAddUserOpen(false)}
+      />
 
       {deleting && (
         <ConfirmDialog
           title={t('deleteUser', 'Delete user')}
-          message={t('confirmDeleteUser', { name: deleting.name })}
+          message={t('confirmDeleteSelectedUser')}
           confirmLabel={t('delete', 'Delete')}
           onConfirm={handleDelete}
           onClose={() => setDeleting(null)}

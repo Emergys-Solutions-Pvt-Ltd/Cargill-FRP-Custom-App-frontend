@@ -1,6 +1,6 @@
 import React, { useContext } from 'react';
 import { ExternalLink, Paperclip } from 'lucide-react';
-import Modal from './Modal';
+import Modal from './common/Modal';
 import { LanguageContext } from '../context/LanguageContext';
 
 const initialsOf = (name = '') =>
@@ -25,7 +25,7 @@ const SourceEmailPreview = ({ email, onClose, onSelectAttachment }) => {
   const { t } = useContext(LanguageContext);
 
   return (
-    <Modal title={t('sourceEmail', 'Received Email')} onClose={onClose} width={760}>
+    <Modal open onOpenChange={(isOpen) => !isOpen && onClose()} title={t('sourceEmail', 'Received Email')} size="lg">
       <div className="email-preview">
         <h4 className="email-subject">{email.subject || t('noSubject', '(no subject)')}</h4>
 

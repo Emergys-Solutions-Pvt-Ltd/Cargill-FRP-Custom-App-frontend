@@ -124,5 +124,7 @@
   "reset": "Restablecer",
   "applyFilter": "Aplicar filtro",
   "close": "Cerrar",
-  "frpMenuApps": "Aplicaciones FRP"
+  "frpMenuApps": "Aplicaciones FRP",
+  "add": "Agregar",
+  "confirmDeleteSelectedUser": "¿Está seguro de que desea eliminar el usuario seleccionado?"
 }
