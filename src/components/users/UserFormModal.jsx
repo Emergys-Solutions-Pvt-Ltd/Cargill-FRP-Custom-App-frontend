@@ -59,7 +59,7 @@ const UserFormModal = ({ open, onOpenChange, user = null, onSave }) => {
             options={roleOptions}
             onChange={(role) => setFormValues((prev) => ({ ...prev, role: role ?? '' }))}
             placeholder={t('select')}
-            noneLabel={t('none')}
+            isClearable={false}
             isSearchable={false}
             className="w-full"
           />

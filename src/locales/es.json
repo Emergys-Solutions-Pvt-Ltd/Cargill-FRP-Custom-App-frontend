@@ -136,5 +136,7 @@
   "roleAdmin": "Administrador",
   "addUser": "Agregar usuario",
   "save": "Guardar",
-  "all": "Todos"
+  "all": "Todos",
+  "statusOpen": "Abierto",
+  "statusCompleted": "Completado"
 }

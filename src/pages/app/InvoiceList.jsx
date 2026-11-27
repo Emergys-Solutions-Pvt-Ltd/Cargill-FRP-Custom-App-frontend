@@ -5,6 +5,9 @@ import { apiClient } from '../../services/network.service';
 import { LanguageContext } from '../../context/LanguageContext';
 import { useStatuses } from '../../services/statuses';
 import { useSortedRows } from '../../hooks/useSortedRows';
+import { useFilters } from '../../hooks/useFilters';
+import { DEFAULT_INVOICE_FILTERS } from '../../constants/invoiceFilters';
+import InvoiceFilters from '../../components/invoices/InvoiceFilters';
 import SortableHeader from '../../components/SortableHeader';
 import Pager from '../../components/Pager';
 import FilterPanel from '../../components/common/FilterPanel';
@@ -21,7 +24,8 @@ const InvoiceList = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const [page, setPage] = useState(1);
   const [limit, setLimit] = useState(5);
-  const [isFilterOpen, setIsFilterOpen] = useState(false);
+  // UI only for now: the applied filters (filters.applied) are not sent to the invoice API yet
+  const filters = useFilters(DEFAULT_INVOICE_FILTERS);
 
   const [invoices, setInvoices] = useState([]);
   const [totalItems, setTotalItems] = useState(0);
@@ -72,17 +76,20 @@ const InvoiceList = () => {
           icon={<FilterAltIcon />}
           variant="outline"
           color="cancel"
-          onClick={() => setIsFilterOpen(true)}
+          onClick={filters.open}
         />
       </div>
 
-      {/* Filter fields will be added here; until then the panel is empty and Apply Filter is disabled */}
       <FilterPanel
-        open={isFilterOpen}
-        onOpenChange={setIsFilterOpen}
-        onApply={() => setIsFilterOpen(false)}
-        isApplyDisabled
-      />
+        open={filters.isOpen}
+        onOpenChange={filters.setIsOpen}
+        activeCount={filters.activeCount}
+        onReset={filters.reset}
+        onApply={filters.apply}
+        isApplyDisabled={!filters.hasChanges}
+      >
+        <InvoiceFilters values={filters.draft} onChange={filters.setDraft} />
+      </FilterPanel>
       <div className="table-container">
         <table>
           <thead>

@@ -136,5 +136,7 @@
   "roleAdmin": "Admin",
   "addUser": "Add User",
   "save": "Save",
-  "all": "All"
+  "all": "All",
+  "statusOpen": "Open",
+  "statusCompleted": "Completed"
 }

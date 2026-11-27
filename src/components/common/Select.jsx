@@ -15,7 +15,7 @@ const optionRowClassName =
  * Dropdown with search (hide it with `isSearchable={false}`). `options` is [{ label, value }].
  * Single select: `value` is one value. Multi select (`isMultiSelectAllowed`): `value` is an array.
  * `onChange` returns the new value. The first row clears the selection (null, or [] for multi select);
- * its text is `noneLabel` (default "All").
+ * its text is `noneLabel` (default "All"); hide that row with `isClearable={false}`.
  * Shows 8 rows at a time and renders more options as the list scrolls.
  */
 const Select = ({
@@ -24,6 +24,7 @@ const Select = ({
   onChange,
   placeholder,
   noneLabel,
+  isClearable = true,
   isSearchable = true,
   isMultiSelectAllowed = false,
   className,
@@ -35,6 +36,9 @@ const Select = ({
 
   const isSelected = (optionValue) =>
     isMultiSelectAllowed ? value?.includes(optionValue) : value === optionValue;
+
+  // Nothing picked: the first ("All") row gets the check mark
+  const hasNoSelection = isMultiSelectAllowed ? !value?.length : value === null || value === undefined || value === '';
 
   const selectedLabels = options
     .filter((option) => isSelected(option.value))
@@ -104,11 +108,14 @@ const Select = ({
             </div>
           )}
           <div className="max-h-72 overflow-y-auto py-1" onScroll={handleListScroll}>
-            <button type="button" onClick={handleNoneClick} className={optionRowClassName}>
-              <Typography variant="body" as="span" className="truncate">
-                {noneLabel ?? t('all')}
-              </Typography>
-            </button>
+            {isClearable && (
+              <button type="button" onClick={handleNoneClick} className={optionRowClassName}>
+                <Typography variant="body" as="span" className="truncate">
+                  {noneLabel ?? t('all')}
+                </Typography>
+                {hasNoSelection && <Check className="size-4 shrink-0 text-primary" />}
+              </button>
+            )}
             {filteredOptions.slice(0, visibleCount).map((option) => (
               <button
                 key={option.value}
