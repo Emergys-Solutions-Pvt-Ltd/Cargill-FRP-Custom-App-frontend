@@ -124,5 +124,10 @@
   "reset": "Reset",
   "applyFilter": "Apply Filter",
   "close": "Close",
-  "frpMenuApps": "FRP Menu Apps"
+  "frpMenuApps": "FRP Menu Apps",
+  "loading": "Loading...",
+  "noDataFound": "No data found",
+  "perPage": "{size}/page",
+  "pagination": "Pagination",
+  "currentPage": "Current page"
 }

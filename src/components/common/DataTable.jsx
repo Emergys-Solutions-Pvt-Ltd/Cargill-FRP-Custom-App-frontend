@@ -1,0 +1,103 @@
+import { useContext } from 'react';
+import { cn } from '@/lib/utils';
+import { LanguageContext } from '@/context/LanguageContext';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { KeyboardArrowDownIcon, KeyboardArrowUpIcon, UnfoldMoreIcon } from '@/components/icons';
+// TODO: swap for the shared Button component once it is available
+import { Button } from '@/components/ui/button';
+import { useSortedRows } from '@/hooks/useSortedRows';
+import Typography from './Typography';
+import Pagination from './Pagination';
+
+const isEmptyValue = (value) => value === null || value === undefined || value === '';
+
+const getSortIcon = (isSorted, direction) => {
+  if (!isSorted) return UnfoldMoreIcon;
+  return direction === 'asc' ? KeyboardArrowUpIcon : KeyboardArrowDownIcon;
+};
+
+/**
+ * Card-style table with sortable headers and the Pagination footer.
+ *   columns     [{ key, header, sortable = true, render: (row) => node, className }]
+ *               `header` is already-translated text; `render` is optional (default: row[key], or "-")
+ *   rows        the current page of data; sorting reorders this page only
+ *   rowKey      field that identifies a row (default "id")
+ *   pagination  Pagination props (page, limit, totalItems, totalPages, onPageChange, onLimitChange, sizes);
+ *               leave it out to hide the footer
+ */
+const DataTable = ({ columns, rows, rowKey = 'id', loading = false, loadingMessage, emptyMessage, pagination }) => {
+  const { t } = useContext(LanguageContext);
+  const { sorted: sortedRows, sort } = useSortedRows(rows);
+
+  let statusMessage = null;
+  if (loading) statusMessage = loadingMessage || t('loading');
+  else if (sortedRows.length === 0) statusMessage = emptyMessage || t('noDataFound');
+
+  return (
+    <div className="flex flex-col gap-4">
+      <div className="overflow-hidden rounded-lg border border-border bg-card">
+        <Table>
+          <TableHeader>
+            <TableRow className="hover:bg-transparent">
+              {columns.map((column) => {
+                const isSortable = column.sortable !== false;
+                const isSorted = sort.column === column.key;
+                const SortIcon = getSortIcon(isSorted, sort.direction);
+                return (
+                  <TableHead
+                    key={column.key}
+                    className="h-11 px-3 uppercase"
+                    aria-sort={isSorted ? (sort.direction === 'asc' ? 'ascending' : 'descending') : undefined}
+                  >
+                    {isSortable ? (
+                      <Button
+                        variant="ghost"
+                        className="h-auto gap-1 p-0 uppercase hover:bg-transparent"
+                        onClick={() => sort.toggle(column.key)}
+                      >
+                        <Typography as="span" variant="tableHeading">
+                          {column.header}
+                        </Typography>
+                        <SortIcon className="size-3.5" />
+                      </Button>
+                    ) : (
+                      <Typography as="span" variant="tableHeading">
+                        {column.header}
+                      </Typography>
+                    )}
+                  </TableHead>
+                );
+              })}
+            </TableRow>
+          </TableHeader>
+
+          <TableBody>
+            {statusMessage ? (
+              <TableRow className="hover:bg-transparent">
+                <TableCell colSpan={columns.length} className="py-10 text-center text-muted-foreground">
+                  <Typography as="span" variant="body">
+                    {statusMessage}
+                  </Typography>
+                </TableCell>
+              </TableRow>
+            ) : (
+              sortedRows.map((row) => (
+                <TableRow key={row[rowKey]}>
+                  {columns.map((column) => (
+                    <TableCell key={column.key} className={cn('h-11 px-3', column.className)}>
+                      {column.render ? column.render(row) : isEmptyValue(row[column.key]) ? '-' : row[column.key]}
+                    </TableCell>
+                  ))}
+                </TableRow>
+              ))
+            )}
+          </TableBody>
+        </Table>
+      </div>
+
+      {pagination && <Pagination {...pagination} loading={loading} />}
+    </div>
+  );
+};
+
+export default DataTable;
