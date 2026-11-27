@@ -3,6 +3,7 @@ import { LanguageContext } from '@/context/LanguageContext';
 import Modal from '@/components/common/Modal';
 import FormField from '@/components/common/FormField';
 import TextInput from '@/components/common/TextInput';
+import Select from '@/components/common/Select';
 
 const EMPTY_USER_FORM = { role: '', name: '', email: '', mobileNumber: '' };
 
@@ -23,6 +24,10 @@ const UserFormModal = ({ open, onOpenChange, user = null, onSave }) => {
   const [initialValues] = useState(() => toFormValues(user));
   const [formValues, setFormValues] = useState(initialValues);
 
+  const roleOptions = [
+    { label: t('roleUser'), value: 'User' },
+    { label: t('roleAdmin'), value: 'Admin' },
+  ];
   const isFormComplete = formValues.name.trim() !== '' && formValues.email.trim() !== '';
   const hasChanges = Object.keys(initialValues).some((field) => formValues[field] !== initialValues[field]);
   const updateField = (field) => (event) => setFormValues((prev) => ({ ...prev, [field]: event.target.value }));
@@ -48,18 +53,16 @@ const UserFormModal = ({ open, onOpenChange, user = null, onSave }) => {
       isConfirmDisabled={!isFormComplete || (isEditMode && !hasChanges)}
     >
       <div className="grid grid-cols-2 gap-x-5 gap-y-4">
-        <FormField label={t('userRole')} htmlFor="user-form-role">
-          {/* TODO: replace with the common dropdown component when it is available */}
-          <select
-            id="user-form-role"
+        <FormField label={t('userRole')}>
+          <Select
             value={formValues.role}
-            onChange={updateField('role')}
-            className={`h-9 w-full rounded-lg border border-input bg-muted px-3 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring/25 ${formValues.role ? 'text-foreground' : 'text-disabled'}`}
-          >
-            <option value="" disabled>{t('select')}</option>
-            <option value="User">{t('roleUser')}</option>
-            <option value="Admin">{t('roleAdmin')}</option>
-          </select>
+            options={roleOptions}
+            onChange={(role) => setFormValues((prev) => ({ ...prev, role: role ?? '' }))}
+            placeholder={t('select')}
+            noneLabel={t('none')}
+            isSearchable={false}
+            className="w-full"
+          />
         </FormField>
         <FormField label={t('userName')} htmlFor="user-form-name" isRequired>
           <TextInput id="user-form-name" value={formValues.name} onChange={updateField('name')} placeholder={t('enter')} className="w-full" />

@@ -12,12 +12,22 @@ const optionRowClassName =
   'flex h-9 w-full items-center justify-between gap-2.5 px-4 text-left text-foreground outline-none hover:bg-secondary focus-visible:bg-secondary';
 
 /**
- * Dropdown with search. `options` is [{ label, value }].
+ * Dropdown with search (hide it with `isSearchable={false}`). `options` is [{ label, value }].
  * Single select: `value` is one value. Multi select (`isMultiSelectAllowed`): `value` is an array.
- * `onChange` returns the new value. A "None" row clears the selection (null, or [] for multi select).
+ * `onChange` returns the new value. The first row clears the selection (null, or [] for multi select);
+ * its text is `noneLabel` (default "All").
  * Shows 8 rows at a time and renders more options as the list scrolls.
  */
-const Select = ({ value, options, onChange, placeholder, isMultiSelectAllowed = false, className }) => {
+const Select = ({
+  value,
+  options,
+  onChange,
+  placeholder,
+  noneLabel,
+  isSearchable = true,
+  isMultiSelectAllowed = false,
+  className,
+}) => {
   const { t } = useContext(LanguageContext);
   const [isOpen, setIsOpen] = useState(false);
   const [searchText, setSearchText] = useState('');
@@ -88,13 +98,15 @@ const Select = ({ value, options, onChange, placeholder, isMultiSelectAllowed = 
           </button>
         </PopoverTrigger>
         <PopoverContent align="start" className="w-(--radix-popover-trigger-width) p-0">
-          <div className="border-b border-border p-3">
-            <SearchInput value={searchText} onChange={handleSearchChange} placeholder={t('search')} className="w-full" />
-          </div>
+          {isSearchable && (
+            <div className="border-b border-border p-3">
+              <SearchInput value={searchText} onChange={handleSearchChange} placeholder={t('search')} className="w-full" />
+            </div>
+          )}
           <div className="max-h-72 overflow-y-auto py-1" onScroll={handleListScroll}>
             <button type="button" onClick={handleNoneClick} className={optionRowClassName}>
               <Typography variant="body" as="span" className="truncate">
-                {t('none')}
+                {noneLabel ?? t('all')}
               </Typography>
             </button>
             {filteredOptions.slice(0, visibleCount).map((option) => (

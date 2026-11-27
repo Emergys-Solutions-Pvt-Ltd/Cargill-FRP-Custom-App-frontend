@@ -135,5 +135,6 @@
   "roleUser": "Usuario",
   "roleAdmin": "Administrador",
   "addUser": "Agregar usuario",
-  "save": "Guardar"
+  "save": "Guardar",
+  "all": "Todos"
 }

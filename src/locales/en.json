@@ -135,5 +135,6 @@
   "roleUser": "User",
   "roleAdmin": "Admin",
   "addUser": "Add User",
-  "save": "Save"
+  "save": "Save",
+  "all": "All"
 }
