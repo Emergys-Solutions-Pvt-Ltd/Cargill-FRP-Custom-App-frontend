@@ -24,6 +24,7 @@ const palette = {
   statusIncludedSurface: '#EDE9FE',
   statusApprovedSurface: '#E1EFFE',
   statusDestructive: '#E02424',
+  red50: '#FDF2F2', // Figma Red/50
   overlayBackdrop: '#000000', // not in Figma: shadcn's built-in overlay color
 };
 
@@ -67,6 +68,7 @@ export const colors = {
   'pending-foreground': palette.statusPendingText,
   included: palette.statusIncludedSurface,
   approved: palette.statusApprovedSurface,
+  'remove-user-background': palette.red50,
   overlay: palette.overlayBackdrop,
 
   // Legacy stylesheet uses rgba(var(--primary-rgb), alpha) for tinted primary backgrounds

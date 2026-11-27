@@ -3,8 +3,7 @@ import { CloseIcon, FilterAltIcon } from '@/components/icons';
 import { LanguageContext } from '@/context/LanguageContext';
 import { Sheet, SheetClose, SheetContent, SheetFooter, SheetHeader, SheetTitle } from '@/components/ui/sheet';
 import { useSidebar } from '@/components/ui/sidebar';
-// TODO: swap for the shared Button component once it is available
-import { Button } from '@/components/ui/button';
+import Button from './Button';
 import Typography from './Typography';
 import CountBadge from './CountBadge';
 
@@ -51,26 +50,25 @@ const FilterPanel = ({ open, onOpenChange, activeCount = 0, onReset, onApply, is
             <CountBadge count={activeCount} />
           </SheetTitle>
           <SheetClose asChild>
-            <Button variant="ghost" size="icon-sm" className="text-muted-foreground" aria-label={t('close')}>
-              <CloseIcon />
-            </Button>
+            <Button
+              icon={<CloseIcon />}
+              variant="outline"
+              color="cancel"
+              aria-label={t('close')}
+              className="size-8 gap-0 border-transparent p-0 text-muted-foreground"
+            />
           </SheetClose>
         </SheetHeader>
 
         <div className="flex-1 overflow-y-auto p-4">{children}</div>
 
-        {/* Placeholder buttons styled after the Figma button family */}
         <SheetFooter className="flex-row items-center justify-between gap-6 border-t border-border p-4">
-          <Button variant="outline" className="border-primary bg-card text-primary hover:bg-accent" onClick={onReset}>
-            {t('reset')}
-          </Button>
+          <Button text={t('reset')} variant="outline" color="success" onClick={onReset} />
           <div className="flex gap-2">
             <SheetClose asChild>
-              <Button className="bg-disabled text-primary-foreground hover:bg-disabled/80">{t('cancel')}</Button>
+              <Button text={t('cancel')} color="disabled" />
             </SheetClose>
-            <Button onClick={onApply} disabled={isApplyDisabled}>
-              {t('applyFilter')}
-            </Button>
+            <Button text={t('applyFilter')} onClick={onApply} disabled={isApplyDisabled} />
           </div>
         </SheetFooter>
       </SheetContent>

@@ -5,11 +5,13 @@ import { apiClient } from '../../services/network.service';
 import { LanguageContext } from '../../context/LanguageContext';
 import { useStatuses } from '../../services/statuses';
 import { useSortedRows } from '../../hooks/useSortedRows';
+import { useFilters } from '../../hooks/useFilters';
+import { DEFAULT_INVOICE_FILTERS } from '../../constants/invoiceFilters';
+import InvoiceFilters from '../../components/invoices/InvoiceFilters';
 import SortableHeader from '../../components/SortableHeader';
 import Pager from '../../components/Pager';
 import FilterPanel from '../../components/common/FilterPanel';
-// TODO: swap for the shared Button component once it is available
-import { Button } from '@/components/ui/button';
+import Button from '@/components/common/Button';
 import { FilterAltIcon } from '@/components/icons';
 
 /** Invoices of one app: search, filter panel, paging (server side) and column sorting (local). Read only. */
@@ -22,7 +24,8 @@ const InvoiceList = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const [page, setPage] = useState(1);
   const [limit, setLimit] = useState(5);
-  const [isFilterOpen, setIsFilterOpen] = useState(false);
+  // UI only for now: the applied filters (filters.applied) are not sent to the invoice API yet
+  const filters = useFilters(DEFAULT_INVOICE_FILTERS);
 
   const [invoices, setInvoices] = useState([]);
   const [totalItems, setTotalItems] = useState(0);
@@ -68,14 +71,25 @@ const InvoiceList = () => {
           <Search size={18} color="var(--text-secondary)" style={{ position: 'absolute', left: '0.8rem', top: '50%', transform: 'translateY(-50%)' }} />
         </div>
 
-        <Button variant="outline" className="bg-card" onClick={() => setIsFilterOpen(true)}>
-          <FilterAltIcon />
-          {t('filter')}
-        </Button>
+        <Button
+          text={t('filter')}
+          icon={<FilterAltIcon />}
+          variant="outline"
+          color="cancel"
+          onClick={filters.open}
+        />
       </div>
 
-      {/* Filter fields will be added here; for now the panel is empty */}
-      <FilterPanel open={isFilterOpen} onOpenChange={setIsFilterOpen} onApply={() => setIsFilterOpen(false)} />
+      <FilterPanel
+        open={filters.isOpen}
+        onOpenChange={filters.setIsOpen}
+        activeCount={filters.activeCount}
+        onReset={filters.reset}
+        onApply={filters.apply}
+        isApplyDisabled={!filters.hasChanges}
+      >
+        <InvoiceFilters values={filters.draft} onChange={filters.setDraft} />
+      </FilterPanel>
       <div className="table-container">
         <table>
           <thead>

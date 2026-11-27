@@ -129,5 +129,19 @@
   "noDataFound": "No data found",
   "perPage": "{size}/page",
   "pagination": "Pagination",
-  "currentPage": "Current page"
+  "currentPage": "Current page",
+   "add": "Add",
+  "confirmDeleteSelectedUser": "Are you sure you want to delete the selected user?",
+  "userRole": "User Role",
+  "email": "Email",
+  "mobileNumber": "Mobile Number",
+  "enter": "Enter",
+  "select": "Select",
+  "roleUser": "User",
+  "roleAdmin": "Admin",
+  "addUser": "Add User",
+  "save": "Save",
+  "all": "All",
+  "statusOpen": "Open",
+  "statusCompleted": "Completed"
 }

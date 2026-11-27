@@ -14,6 +14,7 @@ export {
   PanelLeftOpen as LeftPanelOpenFilledIcon, // Figma uses a filled variant; Lucide has outline only
   Table as TableIcon,
   User as PersonIcon,
+  UserMinus as PersonRemoveIcon,
   Funnel as FilterAltIcon,
   ScanEye as PreviewIcon,
   Maximize2 as OpenInFullIcon,
@@ -30,6 +31,7 @@ export {
   ReceiptText as ReceiptLongIcon,
   History as HistoryIcon,
   // Used in the app but not on the Figma icon sheet
+  Plus as AddIcon,
   X as CloseIcon,
   Search as SearchIcon,
 } from 'lucide-react';

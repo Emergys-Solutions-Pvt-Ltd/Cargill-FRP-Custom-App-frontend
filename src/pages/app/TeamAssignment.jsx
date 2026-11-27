@@ -4,7 +4,7 @@ import { Search, UserPlus, UserMinus, AlertCircle, CheckCircle } from 'lucide-re
 import { apiClient } from '../../services/network.service';
 import { LanguageContext } from '../../context/LanguageContext';
 import { useSortedRows } from '../../hooks/useSortedRows';
-import ConfirmDialog from '../../components/ConfirmDialog';
+import ConfirmDialog from '../../components/common/ConfirmDialog';
 import Pager from '../../components/Pager';
 import SortableHeader from '../../components/SortableHeader';
 

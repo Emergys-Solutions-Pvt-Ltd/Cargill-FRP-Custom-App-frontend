@@ -136,58 +136,6 @@ button, input, select, textarea {
   cursor: not-allowed;
 }
 
-/* Modal dialogs */
-.modal-overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(31, 35, 40, 0.45);
-  z-index: 1000;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 1rem;
-}
-
-.modal-panel {
-  width: 100%;
-  max-height: calc(100vh - 2rem);
-  overflow-y: auto;
-  background: var(--card-bg);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius);
-  box-shadow: 0 20px 50px rgba(31, 35, 40, 0.2);
-  padding: 1.25rem 1.5rem 1.5rem;
-}
-
-.modal-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 1.1rem;
-}
-
-.modal-header h3 {
-  font-size: 1rem;
-  font-weight: 600;
-}
-
-.modal-close {
-  display: inline-flex;
-  padding: 4px;
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius-sm);
-  background: #ffffff;
-  color: var(--text-secondary);
-  cursor: pointer;
-}
-
-.modal-actions {
-  display: flex;
-  justify-content: flex-end;
-  gap: 0.6rem;
-  margin-top: 1.25rem;
-}
-
 .form-error {
   display: flex;
   align-items: center;
@@ -1351,6 +1299,7 @@ th.sortable-header:hover {
   --color-included: var(--included);
   --color-approved: var(--approved);
   --color-overlay: var(--overlay);
+  --color-remove-user-background: var(--remove-user-background);
   --color-accent-foreground: var(--accent-foreground);
   --color-accent: var(--accent);
   --color-muted-foreground: var(--muted-foreground);
