@@ -11,6 +11,7 @@ const palette = {
   surfaceSubtle: '#F9FAFB',
   surfaceHover: '#F3F1EC',
   surfaceSelected: '#E8F4EC',
+  surfaceMint: '#ECFFF5',
   textBody: '#1F2A37',
   textHeading: '#111928',
   textMetadata: '#111827',
@@ -69,6 +70,7 @@ export const colors = {
   included: palette.statusIncludedSurface,
   approved: palette.statusApprovedSurface,
   'remove-user-background': palette.red50,
+  'accordion-icon': palette.surfaceMint,
   overlay: palette.overlayBackdrop,
 
   // Legacy stylesheet uses rgba(var(--primary-rgb), alpha) for tinted primary backgrounds

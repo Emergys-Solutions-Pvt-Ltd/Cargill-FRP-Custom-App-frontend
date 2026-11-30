@@ -34,4 +34,5 @@ export {
   Plus as AddIcon,
   X as CloseIcon,
   Search as SearchIcon,
+  LogOut as LogoutIcon,
 } from 'lucide-react';
