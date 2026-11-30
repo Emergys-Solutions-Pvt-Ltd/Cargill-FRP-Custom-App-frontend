@@ -19,7 +19,7 @@ const Navbar = () => {
   const { t } = useContext(LanguageContext);
   const { user, logout, isAdmin } = useContext(AuthContext);
   const navigate = useNavigate();
-  const name = user?.name ?? '';
+  const name = user?.userName || user?.email || '';
   const role = t(isAdmin() ? 'roleAdmin' : 'roleUser');
 
   const handleLogout = () => {
@@ -38,14 +38,14 @@ const Navbar = () => {
           <PopoverTrigger asChild>
             <button
               type="button"
-              className="flex h-8 w-[123px] items-center gap-2.5 rounded-[4px] text-left outline-none focus-visible:ring-2 focus-visible:ring-ring/25"
+              className="flex h-8 items-center gap-2.5 rounded-[4px] text-left whitespace-nowrap outline-none focus-visible:ring-2 focus-visible:ring-ring/25"
             >
               <Avatar name={name} isAdmin={isAdmin()} />
-              <span className="flex min-w-0 flex-col gap-1">
-                <Typography variant="userName" className="truncate text-heading">
+              <span className="flex flex-col gap-1">
+                <Typography variant="userName" className="text-heading">
                   {name}
                 </Typography>
-                <Typography variant="userRole" className="truncate text-muted-foreground">
+                <Typography variant="userRole" className="text-muted-foreground">
                   {role}
                 </Typography>
               </span>

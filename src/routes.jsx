@@ -7,6 +7,7 @@ import DefaultRedirect from './components/DefaultRedirect';
 import InvoiceList from './pages/app/InvoiceList';
 import InvoiceDetails from './pages/app/InvoiceDetails';
 import Users from './pages/settings/Users';
+import NotFound from './components/common/NotFound';
 import { APPS } from './utils/appHelper';
 
 // One route per app in APPS (the same list the sidebar links are built from), e.g. /app/sjo/invoices
@@ -44,7 +45,8 @@ export const routes = createBrowserRouter([
           { path: 'users', element: <Users /> },
         ],
       },
+      // Any other address: "Page not found" inside the app layout (signed-out users go to login first)
+      { path: '*', element: <NotFound /> },
     ],
   },
-  { path: '*', element: <Navigate to="/" replace /> },
 ]);

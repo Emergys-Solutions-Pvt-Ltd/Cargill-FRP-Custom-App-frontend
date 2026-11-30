@@ -1,6 +1,7 @@
-import { useContext } from 'react';
+import { useContext, useState } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
 import { LanguageContext } from '@/context/LanguageContext';
+import { NavigationContext } from '@/context/NavigationContext';
 import {
   Sidebar,
   SidebarContent,
@@ -99,12 +100,19 @@ const NavigationSidebar = () => {
 /**
  * Left navigation panel (expanded 250px / collapsed 63px) wrapped around the page content.
  * Items come from NAV_ITEMS; it always starts expanded (the collapsed state is not saved).
+ * A page can hide it with useHideNavigation (e.g. the "Page not found" screen).
  */
-const NavigationPanel = ({ children }) => (
-  <SidebarProvider className="min-h-0 flex-1">
-    <NavigationSidebar />
-    <SidebarInset className="min-w-0 overflow-y-auto px-7 pt-6 pb-8">{children}</SidebarInset>
-  </SidebarProvider>
-);
+const NavigationPanel = ({ children }) => {
+  const [isHidden, setIsHidden] = useState(false);
+
+  return (
+    <NavigationContext.Provider value={setIsHidden}>
+      <SidebarProvider className="min-h-0 flex-1">
+        {!isHidden && <NavigationSidebar />}
+        <SidebarInset className="min-w-0 overflow-y-auto px-7 pt-6 pb-8">{children}</SidebarInset>
+      </SidebarProvider>
+    </NavigationContext.Provider>
+  );
+};
 
 export default NavigationPanel;

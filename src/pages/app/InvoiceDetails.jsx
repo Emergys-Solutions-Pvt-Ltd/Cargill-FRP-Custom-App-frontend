@@ -5,6 +5,7 @@ import { apiClient } from '../../services/network.service';
 import { LanguageContext } from '../../context/LanguageContext';
 import { useStatuses } from '../../services/statuses';
 import InvoicePdfViewer from '../../components/InvoicePdfViewer';
+import NotFound from '@/components/common/NotFound';
 
 /** Label + value; the label is linked to the value (id / htmlFor) for screen readers. */
 const Field = ({ label, children }) => {
@@ -35,6 +36,7 @@ const InvoiceDetails = () => {
 
   const [invoice, setInvoice] = useState(null);
   const [loadError, setLoadError] = useState('');
+  const [isNotFound, setIsNotFound] = useState(false);
   const [selectedAttachmentId, setSelectedAttachmentId] = useState(null);
   const [previewOpen, setPreviewOpen] = useState(false);
 
@@ -46,6 +48,7 @@ const InvoiceDetails = () => {
         response.data.attachments.some((a) => a.id === current) ? current : response.data.attachments[0]?.id ?? null
       );
     } catch (err) {
+      if (err.response?.status === 404) setIsNotFound(true);
       setLoadError(err.response?.data?.message || 'Failed to load the invoice');
     }
   }, [invoiceId]);
@@ -54,6 +57,9 @@ const InvoiceDetails = () => {
     loadInvoice();
   }, [loadInvoice]);
 
+  if (isNotFound) {
+    return <NotFound />;
+  }
   if (loadError) {
     return <div className="form-error">{loadError}</div>;
   }

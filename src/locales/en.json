@@ -133,5 +133,10 @@
   "privacyPolicy": "Privacy Policy",
   "accessControl": "Access Control",
   "userManagementControl": "User Management Control",
-  "moreActions": "More actions"
+  "moreActions": "More actions",
+  "pageNotFound": "Page Not Found",
+  "pageNotFoundMessage": "We couldn't find the page you were looking for. They'll appear here once the connection is restored.",
+  "contactSupport": "Contact Support",
+  "tryAgain": "Try Again",
+  "tryingAgain": "Trying again..."
 }

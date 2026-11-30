@@ -30,6 +30,7 @@ export {
   Trash2 as DeleteIcon,
   Pencil as EditIcon,
   EllipsisVertical as MoreVertIcon,
+  RotateCw as RefreshIcon,
   ReceiptText as ReceiptLongIcon,
   History as HistoryIcon,
   // Used in the app but not on the Figma icon sheet

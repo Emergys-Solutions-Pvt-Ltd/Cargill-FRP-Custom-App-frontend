@@ -17,6 +17,9 @@ const variantStyles = {
   userName: 'text-sm font-semibold leading-[14px]',
   userRole: 'text-[11px] leading-3',
   avatarInitials: 'text-xs font-semibold leading-none',
+  // Error page (404). errorTitle size is from Figma; TODO: errorCode is estimated from the screenshot
+  errorTitle: 'text-[30px] font-normal uppercase leading-normal tracking-[0.15em]',
+  errorCode: 'text-[120px] font-bold leading-none tracking-[-0.12em]',
   caption: 'text-[10px] leading-tight',
 };
 

@@ -133,5 +133,10 @@
   "privacyPolicy": "Política de Privacidad",
   "accessControl": "Control de Acceso",
   "userManagementControl": "Control de Gestión de Usuarios",
-  "moreActions": "Más acciones"
+  "moreActions": "Más acciones",
+  "pageNotFound": "Página no encontrada",
+  "pageNotFoundMessage": "No pudimos encontrar la página que buscaba. Aparecerá aquí cuando se restablezca la conexión.",
+  "contactSupport": "Contactar a Soporte",
+  "tryAgain": "Reintentar",
+  "tryingAgain": "Reintentando..."
 }
