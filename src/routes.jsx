@@ -10,7 +10,7 @@ import Users from './pages/settings/Users';
 import NotFound from './components/common/NotFound';
 import { APPS } from './utils/appHelper';
 
-// One route per app in APPS (the same list the sidebar links are built from), e.g. /app/sjo/invoices
+// One route per app in APPS (the same list the sidebar links are built from), e.g. /app/fp/invoices
 const appRoutes = APPS.map((app) => ({
   path: `app/${app.id}`,
   element: (

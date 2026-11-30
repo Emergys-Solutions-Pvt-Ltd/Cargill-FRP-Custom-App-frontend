@@ -2,6 +2,7 @@ import { useContext, useState } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
 import { LanguageContext } from '@/context/LanguageContext';
 import { NavigationContext } from '@/context/NavigationContext';
+import { AuthContext } from '@/context/AuthContext';
 import {
   Sidebar,
   SidebarContent,
@@ -31,6 +32,7 @@ const CollapsedTooltip = ({ label, isCollapsed, children }) =>
 
 const NavigationSidebar = () => {
   const { t } = useContext(LanguageContext);
+  const { isAdmin } = useContext(AuthContext);
   const { pathname } = useLocation();
   const { state, toggleSidebar } = useSidebar();
   const isCollapsed = state === 'collapsed';
@@ -67,25 +69,39 @@ const NavigationSidebar = () => {
           <SidebarMenu className="gap-1 group-data-[collapsible=icon]:items-center">
             {NAV_ITEMS.map((item) => {
               const isActive = pathname.startsWith(item.path);
+              const isDisabled = isAdmin() ? item.isUserOnly : item.isAdminOnly;
               const label = t(item.labelKey);
               const Icon = item.icon;
+              const content = (
+                <>
+                  <Icon className={isActive ? 'text-primary' : isDisabled ? 'text-disabled' : 'text-muted-foreground'} />
+                  {!isCollapsed && (
+                    <Typography as="div" variant="labelNavigation">
+                      {label}
+                    </Typography>
+                  )}
+                </>
+              );
               return (
                 <SidebarMenuItem key={item.id}>
                   <CollapsedTooltip label={label} isCollapsed={isCollapsed}>
-                    <SidebarMenuButton
-                      asChild
-                      isActive={isActive}
-                      className={`${itemClassName} data-active:bg-accent data-active:text-primary data-active:hover:bg-accent`}
-                    >
-                      <NavLink to={item.path}>
-                        <Icon className={isActive ? 'text-primary' : 'text-muted-foreground'} />
-                        {!isCollapsed && (
-                          <Typography as="div" variant="labelNavigation">
-                            {label}
-                          </Typography>
-                        )}
-                      </NavLink>
-                    </SidebarMenuButton>
+                    {isDisabled ? (
+                      // No access: shown grey and not clickable
+                      <SidebarMenuButton
+                        disabled
+                        className={`${itemClassName} text-disabled disabled:opacity-100`}
+                      >
+                        {content}
+                      </SidebarMenuButton>
+                    ) : (
+                      <SidebarMenuButton
+                        asChild
+                        isActive={isActive}
+                        className={`${itemClassName} data-active:bg-accent data-active:text-primary data-active:hover:bg-accent`}
+                      >
+                        <NavLink to={item.path}>{content}</NavLink>
+                      </SidebarMenuButton>
+                    )}
                   </CollapsedTooltip>
                 </SidebarMenuItem>
               );
