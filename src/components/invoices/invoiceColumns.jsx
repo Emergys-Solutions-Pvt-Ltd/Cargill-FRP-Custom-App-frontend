@@ -1,37 +1,41 @@
 import { Link } from 'react-router-dom';
 import StatusBadge from '@/components/common/StatusBadge';
+import { INVOICE_STATUS_COLORS } from '@/constants/invoiceStatuses';
+import { formatDateTime } from '@/utils/dateUtils';
 
-// Every invoice-list column, defined once. `field` is the API field shown (default: the column key);
-// countryBusiness / taxId are other labels for countryStation / cuit (used by the LATAM module).
+// Every invoice-list column, defined once. The key is the API field (also used as the sort column).
 const INVOICE_COLUMNS = {
-  id: { headerKey: 'invoiceId' },
-  receptionDate: { headerKey: 'receptionDate' },
-  emailReceptionDate: { headerKey: 'emailReceptionDate' },
-  invoice1a: { headerKey: 'firstInvoiceColumn' },
-  invoice2a: { headerKey: 'secondInvoiceColumn' },
+  invoiceId: { headerKey: 'invoiceId' },
+  receptionDate: { headerKey: 'receptionDate', isDateTime: true },
+  emailReceptionDate: { headerKey: 'emailReceptionDate', isDateTime: true },
+  firstInvoiceNumber: { headerKey: 'firstInvoiceColumn' },
+  secondInvoiceNumber: { headerKey: 'secondInvoiceColumn' },
   countryStation: { headerKey: 'countryStation' },
-  countryBusiness: { headerKey: 'countryBusiness', field: 'countryStation' },
+  countryBusiness: { headerKey: 'countryBusiness' },
   vendorName: { headerKey: 'vendorName' },
   cuit: { headerKey: 'cuit' },
-  taxId: { headerKey: 'taxId', field: 'cuit' },
+  taxId: { headerKey: 'taxId' },
   status: { headerKey: 'status' },
 };
 
 /**
  * DataTable columns for the given column keys (see constants/invoiceModules.js).
- * The invoice ID links to the invoice; the status is shown as a StatusBadge.
+ * The invoice ID links to the invoice (by its record `id`); dates are formatted; the status is a StatusBadge.
  */
-export const buildInvoiceColumns = (columnKeys, { t, appId, statusLabel, statusColor }) =>
+export const buildInvoiceColumns = (columnKeys, { t, appId }) =>
   columnKeys.map((key) => {
-    const { headerKey, field = key } = INVOICE_COLUMNS[key];
-    const column = { key: field, header: t(headerKey) };
+    const { headerKey, isDateTime } = INVOICE_COLUMNS[key];
+    const column = { key, header: t(headerKey) };
 
-    if (key === 'id') {
+    if (key === 'invoiceId') {
       column.render = (invoice) => (
         <Link to={`/app/${appId}/invoices/${invoice.id}`} className="text-link hover:underline">
-          {invoice.id}
+          {invoice.invoiceId}
         </Link>
       );
+    }
+    if (isDateTime) {
+      column.render = (invoice) => formatDateTime(invoice[key]) || '-';
     }
     // Long vendor names are cut with "..."; the full name shows on hover
     if (key === 'vendorName') {
@@ -42,7 +46,9 @@ export const buildInvoiceColumns = (columnKeys, { t, appId, statusLabel, statusC
       );
     }
     if (key === 'status') {
-      column.render = (invoice) => <StatusBadge label={statusLabel(invoice.status)} color={statusColor(invoice.status)} />;
+      column.render = (invoice) => (
+        <StatusBadge label={invoice.status} color={INVOICE_STATUS_COLORS[invoice.status] ?? 'neutral'} />
+      );
     }
     return column;
   });

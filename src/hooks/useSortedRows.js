@@ -1,18 +1,12 @@
 import { useMemo, useState } from 'react';
+import { NO_SORT, toggleSort } from '@/utils/sortUtils';
 
 /** Local column sorting of the current (server-paged) page. Click a column to sort it, again to reverse. */
 export const useSortedRows = (rows) => {
-  const [column, setColumn] = useState('');
-  const [direction, setDirection] = useState('asc');
+  const [sort, setSort] = useState(NO_SORT);
+  const { column, direction } = sort;
 
-  const toggle = (key) => {
-    if (column === key) {
-      setDirection((d) => (d === 'asc' ? 'desc' : 'asc'));
-    } else {
-      setColumn(key);
-      setDirection('asc');
-    }
-  };
+  const toggle = (key) => setSort((current) => toggleSort(current, key));
 
   const sorted = useMemo(() => {
     if (!column) return rows;

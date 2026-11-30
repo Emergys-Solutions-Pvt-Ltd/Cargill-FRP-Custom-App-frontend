@@ -1,11 +1,5 @@
 // Filters of the invoice list (Rosario GO, Freight Processing, LATAM).
-// The status options are defined here for now; they may later come from the backend.
+// The status options come from the API (fetchFilterOptions); an empty list means "All" (no filter).
 
-/** Starting filter values; `null` means "All" (no filter). */
-export const DEFAULT_INVOICE_FILTERS = { status: null };
-
-export const INVOICE_STATUS_OPTIONS = [
-  { labelKey: 'statusOpen', value: 'Open' },
-  { labelKey: 'statusPending', value: 'Pending' },
-  { labelKey: 'statusCompleted', value: 'Completed' },
-];
+/** Starting filter values, sent as they are in the get-invoices request. */
+export const DEFAULT_INVOICE_FILTERS = { status: [] };

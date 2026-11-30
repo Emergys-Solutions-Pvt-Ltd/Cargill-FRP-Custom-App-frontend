@@ -8,6 +8,7 @@ const colorStyles = {
   primary: 'bg-primary text-primary-foreground',
   warning: 'bg-pending text-pending-foreground',
   info: 'bg-approved text-link',
+  included: 'bg-included text-included-foreground',
   success: 'bg-accent text-primary',
   danger: 'bg-remove-user-background text-destructive',
   neutral: 'bg-muted text-muted-foreground',

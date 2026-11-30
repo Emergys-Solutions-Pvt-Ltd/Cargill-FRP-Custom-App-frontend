@@ -28,7 +28,7 @@ const loadStatuses = () => {
 
 /**
  * Statuses plus how to show one: core statuses keep their translations (statusPending, ...),
- * added ones show their configured name; the pill color comes from the status' color.
+ * added ones show their configured name. Only used by InvoiceDetails (the invoice list shows the API status as is).
  */
 export const useStatuses = () => {
   const { t } = useContext(LanguageContext);
@@ -45,8 +45,6 @@ export const useStatuses = () => {
   const find = (code) => statuses.find((s) => s.code === code);
   return {
     statuses,
-    statusLabel: (code) => t(`status${code}`, find(code)?.name || code),
-    statusBadge: (code) => `badge-${find(code)?.color || 'neutral'}`,
-    statusColor: (code) => find(code)?.color || 'neutral'
+    statusLabel: (code) => t(`status${code}`, find(code)?.name || code)
   };
 };

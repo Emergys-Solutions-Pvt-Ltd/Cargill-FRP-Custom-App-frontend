@@ -3,14 +3,14 @@
 export const INVOICE_MODULES = {
   rso: {
     titleKey: 'rsoRequestsTitle',
-    columns: ['id', 'emailReceptionDate', 'status', 'invoice1a', 'invoice2a', 'countryStation', 'vendorName', 'cuit'],
+    columns: ['invoiceId', 'emailReceptionDate', 'status', 'firstInvoiceNumber', 'secondInvoiceNumber', 'countryStation', 'vendorName', 'cuit'],
   },
   fp: {
     titleKey: 'fpRequestsTitle',
-    columns: ['id', 'receptionDate', 'emailReceptionDate', 'invoice1a', 'invoice2a', 'countryStation', 'vendorName', 'cuit', 'status'],
+    columns: ['invoiceId', 'receptionDate', 'emailReceptionDate', 'firstInvoiceNumber', 'secondInvoiceNumber', 'countryStation', 'vendorName', 'cuit', 'status'],
   },
   lfp: {
     titleKey: 'lfpRequestsTitle',
-    columns: ['id', 'emailReceptionDate', 'status', 'invoice1a', 'invoice2a', 'countryBusiness', 'vendorName', 'taxId'],
+    columns: ['invoiceId', 'emailReceptionDate', 'status', 'firstInvoiceNumber', 'secondInvoiceNumber', 'countryBusiness', 'vendorName', 'taxId'],
   },
 };

@@ -64,6 +64,7 @@
   --color-pending: var(--pending);
   --color-pending-foreground: var(--pending-foreground);
   --color-included: var(--included);
+  --color-included-foreground: var(--included-foreground);
   --color-approved: var(--approved);
   --color-overlay: var(--overlay);
   --color-remove-user-background: var(--remove-user-background);

@@ -70,6 +70,7 @@ export const colors = {
   pending: palette.statusPendingSurface,
   'pending-foreground': palette.statusPendingText,
   included: palette.statusIncludedSurface,
+  'included-foreground': palette.textPurple,
   approved: palette.statusApprovedSurface,
   'remove-user-background': palette.red50,
   'accordion-icon': palette.surfaceMint,

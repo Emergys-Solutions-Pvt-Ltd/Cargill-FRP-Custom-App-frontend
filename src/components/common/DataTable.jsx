@@ -21,11 +21,14 @@ const getSortIcon = (isSorted, direction) => {
  *   columns     [{ key, header, sortable = true, render: (row) => node, className }]
  *               `className` applies to the column's header and body cells (e.g. "text-right")
  *               `header` is already-translated text; `render` is optional (default: row[key], or "-")
- *   rows        the current page of data; sorting reorders this page only
+ *   rows        the current page of data
  *   rowKey      field that identifies a row (default "id")
  *   pagination  Pagination props (page, limit, totalItems, totalPages, onPageChange, onLimitChange, sizes);
  *               leave it out to hide the footer
  *   headerClassName  extra classes for every header cell (e.g. "normal-case bg-muted" for a plain grey header)
+ *   sort, onSortChange  server-side sorting: pass the current { column, direction } and a handler called with
+ *               the clicked column key; the page reloads the rows sorted. Without them, clicking a header
+ *               sorts the current page in the browser.
  */
 const DataTable = ({
   columns,
@@ -36,9 +39,14 @@ const DataTable = ({
   emptyMessage,
   pagination,
   headerClassName,
+  sort: serverSort,
+  onSortChange,
 }) => {
   const { t } = useContext(LanguageContext);
-  const { sorted: sortedRows, sort } = useSortedRows(rows);
+  const localSorting = useSortedRows(rows);
+  const isServerSorted = Boolean(onSortChange);
+  const sort = isServerSorted ? { ...serverSort, toggle: onSortChange } : localSorting.sort;
+  const sortedRows = isServerSorted ? rows : localSorting.sorted;
 
   let statusMessage = null;
   if (loading) statusMessage = loadingMessage || t('loading');
