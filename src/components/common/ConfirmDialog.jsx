@@ -44,8 +44,11 @@ const ConfirmDialog = ({ title, message, confirmLabel, onConfirm, onClose, icon:
         </div>
         <Typography className="text-foreground">{message}</Typography>
         {error && (
-          <div className="form-error">
-            <AlertCircle size={15} /> {error}
+          <div className="flex items-center gap-2 rounded-sm bg-remove-user-background px-3 py-2 text-destructive">
+            <AlertCircle size={15} />
+            <Typography variant="bodySmall" as="span">
+              {error}
+            </Typography>
           </div>
         )}
 

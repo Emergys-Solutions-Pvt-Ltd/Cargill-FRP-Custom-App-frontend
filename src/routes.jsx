@@ -6,7 +6,6 @@ import AppLayout from './components/AppLayout';
 import DefaultRedirect from './components/DefaultRedirect';
 import InvoiceList from './pages/app/InvoiceList';
 import InvoiceDetails from './pages/app/InvoiceDetails';
-import TeamAssignment from './pages/app/TeamAssignment';
 import Users from './pages/settings/Users';
 import { APPS } from './utils/appHelper';
 
@@ -22,14 +21,6 @@ const appRoutes = APPS.map((app) => ({
     { index: true, element: <Navigate to="invoices" replace /> },
     { path: 'invoices', element: <InvoiceList /> },
     { path: 'invoices/:invoiceId', element: <InvoiceDetails /> },
-    {
-      path: 'team',
-      element: (
-        <AuthRoute requireAdmin>
-          <TeamAssignment />
-        </AuthRoute>
-      ),
-    },
   ],
 }));
 

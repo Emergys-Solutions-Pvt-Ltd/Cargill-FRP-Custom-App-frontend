@@ -103,7 +103,7 @@ const NavigationSidebar = () => {
 const NavigationPanel = ({ children }) => (
   <SidebarProvider className="min-h-0 flex-1">
     <NavigationSidebar />
-    <SidebarInset className="main-content">{children}</SidebarInset>
+    <SidebarInset className="min-w-0 overflow-y-auto px-7 pt-6 pb-8">{children}</SidebarInset>
   </SidebarProvider>
 );
 

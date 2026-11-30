@@ -28,6 +28,8 @@ export {
   Globe as LanguageIcon,
   Mail as MailIcon,
   Trash2 as DeleteIcon,
+  Pencil as EditIcon,
+  EllipsisVertical as MoreVertIcon,
   ReceiptText as ReceiptLongIcon,
   History as HistoryIcon,
   // Used in the app but not on the Figma icon sheet

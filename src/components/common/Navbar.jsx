@@ -4,11 +4,11 @@ import { LanguageContext } from '@/context/LanguageContext';
 import { AuthContext } from '@/context/AuthContext';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { LogoutIcon } from '@/components/icons';
-import { getInitials } from '@/utils/userUtils';
 import cargillLogo from '@/assets/cargill_logo.svg';
 import Typography from './Typography';
 import LanguageToggle from './LanguageToggle';
 import Divider from './Divider';
+import Avatar from './Avatar';
 
 /**
  * Top bar: Cargill logo on the left; language switch and the signed-in user's profile
@@ -40,9 +40,7 @@ const Navbar = () => {
               type="button"
               className="flex h-8 w-[123px] items-center gap-2.5 rounded-[4px] text-left outline-none focus-visible:ring-2 focus-visible:ring-ring/25"
             >
-              <span className="flex size-8 shrink-0 items-center justify-center rounded-[16px] bg-primary text-primary-foreground">
-                <Typography variant="avatarInitials">{getInitials(name)}</Typography>
-              </span>
+              <Avatar name={name} isAdmin={isAdmin()} />
               <span className="flex min-w-0 flex-col gap-1">
                 <Typography variant="userName" className="truncate text-heading">
                   {name}

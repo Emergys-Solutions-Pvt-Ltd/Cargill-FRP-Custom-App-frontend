@@ -19,13 +19,24 @@ const getSortIcon = (isSorted, direction) => {
 /**
  * Card-style table with sortable headers and the Pagination footer.
  *   columns     [{ key, header, sortable = true, render: (row) => node, className }]
+ *               `className` applies to the column's header and body cells (e.g. "text-right")
  *               `header` is already-translated text; `render` is optional (default: row[key], or "-")
  *   rows        the current page of data; sorting reorders this page only
  *   rowKey      field that identifies a row (default "id")
  *   pagination  Pagination props (page, limit, totalItems, totalPages, onPageChange, onLimitChange, sizes);
  *               leave it out to hide the footer
+ *   headerClassName  extra classes for every header cell (e.g. "normal-case bg-muted" for a plain grey header)
  */
-const DataTable = ({ columns, rows, rowKey = 'id', loading = false, loadingMessage, emptyMessage, pagination }) => {
+const DataTable = ({
+  columns,
+  rows,
+  rowKey = 'id',
+  loading = false,
+  loadingMessage,
+  emptyMessage,
+  pagination,
+  headerClassName,
+}) => {
   const { t } = useContext(LanguageContext);
   const { sorted: sortedRows, sort } = useSortedRows(rows);
 
@@ -46,7 +57,7 @@ const DataTable = ({ columns, rows, rowKey = 'id', loading = false, loadingMessa
                 return (
                   <TableHead
                     key={column.key}
-                    className="h-11 px-3 uppercase"
+                    className={cn('h-11 px-3 uppercase', headerClassName, column.className)}
                     aria-sort={isSorted ? (sort.direction === 'asc' ? 'ascending' : 'descending') : undefined}
                   >
                     {isSortable ? (

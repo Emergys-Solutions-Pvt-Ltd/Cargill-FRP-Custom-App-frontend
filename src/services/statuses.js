@@ -46,6 +46,7 @@ export const useStatuses = () => {
   return {
     statuses,
     statusLabel: (code) => t(`status${code}`, find(code)?.name || code),
-    statusBadge: (code) => `badge-${find(code)?.color || 'neutral'}`
+    statusBadge: (code) => `badge-${find(code)?.color || 'neutral'}`,
+    statusColor: (code) => find(code)?.color || 'neutral'
   };
 };

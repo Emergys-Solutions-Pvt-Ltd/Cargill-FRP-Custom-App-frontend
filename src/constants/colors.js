@@ -23,6 +23,8 @@ const palette = {
   statusPendingSurface: '#FEECDC',
   statusPendingText: '#C97601',
   statusIncludedSurface: '#EDE9FE',
+  textPurple: '#7C3AED',
+  textBlue: '#3B82F6',
   statusApprovedSurface: '#E1EFFE',
   statusDestructive: '#E02424',
   red50: '#FDF2F2', // Figma Red/50
@@ -71,6 +73,10 @@ export const colors = {
   approved: palette.statusApprovedSurface,
   'remove-user-background': palette.red50,
   'accordion-icon': palette.surfaceMint,
+  'avatar-user': palette.statusIncludedSurface,
+  'avatar-user-foreground': palette.textPurple,
+  'avatar-admin': palette.statusApprovedSurface,
+  'avatar-admin-foreground': palette.textBlue,
   overlay: palette.overlayBackdrop,
 
   // Legacy stylesheet uses rgba(var(--primary-rgb), alpha) for tinted primary backgrounds
