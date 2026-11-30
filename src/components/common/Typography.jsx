@@ -7,6 +7,7 @@ const variantStyles = {
   sectionHeading: 'text-lg font-semibold leading-normal text-heading',
   body: 'text-sm leading-normal',
   bodyCompact: 'text-sm leading-5',
+  ticketDescription: 'text-[15px] leading-[22px] text-ticket-description',
   labelControl: 'text-sm font-medium leading-normal',
   labelNavigation: 'text-sm font-medium leading-[normal]',
   supporting: 'text-[13px] leading-[normal]',
@@ -26,6 +27,7 @@ const defaultTags = {
   sectionHeading: 'h2',
   body: 'p',
   bodyCompact: 'p',
+  ticketDescription: 'p',
   supporting: 'p',
   bodySmall: 'p',
 };

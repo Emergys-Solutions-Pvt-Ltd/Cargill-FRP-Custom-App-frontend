@@ -1317,7 +1317,10 @@ th.sortable-header:hover {
   --color-link: var(--link);
   --color-brand-dark: var(--brand-dark);
   --color-heading: var(--heading);
+  --color-icon-surface: var(--icon-surface);
   --color-metadata: var(--metadata);
+  --color-ticket-description: var(--ticket-description);
+  --color-badge-cancelled-foreground: var(--badge-cancelled-foreground);
   --color-disabled: var(--disabled);
   --color-pending: var(--pending);
   --color-pending-foreground: var(--pending-foreground);

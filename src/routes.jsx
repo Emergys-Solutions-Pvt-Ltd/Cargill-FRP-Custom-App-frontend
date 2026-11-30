@@ -8,6 +8,7 @@ import InvoiceList from './pages/app/InvoiceList';
 import InvoiceDetails from './pages/app/InvoiceDetails';
 import TeamAssignment from './pages/app/TeamAssignment';
 import Users from './pages/settings/Users';
+import RequestDetails from './pages/user/RequestDetails';
 import { APPS } from './utils/appHelper';
 
 // One route per app in APPS (the same list the sidebar links are built from), e.g. /app/sjo/invoices
@@ -35,6 +36,14 @@ const appRoutes = APPS.map((app) => ({
 
 export const routes = createBrowserRouter([
   { path: '/login', element: <Login /> },
+  {
+    path: '/request-details/:ticketId?',
+    element: (
+      <AuthRoute>
+        <RequestDetails />
+      </AuthRoute>
+    ),
+  },
   {
     path: '/',
     element: (
