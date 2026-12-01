@@ -23,6 +23,7 @@ const appRoutes = APPS.map(app => ({
     { index: true, element: <Navigate to="invoices" replace /> },
     { path: 'invoices', element: <InvoiceList /> },
     { path: 'invoices/:invoiceId', element: <InvoiceDetails /> },
+    { path: 'request-details/:ticketId', element: <RequestDetails /> },
     {
       path: 'team',
       element: (
@@ -46,7 +47,6 @@ export const routes = createBrowserRouter([
     children: [
       { index: true, element: <DefaultRedirect /> },
       ...appRoutes,
-      { path: 'request-details/:ticketId?', element: <RequestDetails /> },
       {
         path: 'settings',
         element: <AuthRoute requireAdmin />,

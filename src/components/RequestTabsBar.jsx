@@ -6,28 +6,31 @@ import { RequestTabsContext } from '@/context/RequestTabsContext';
 import { NAV_ITEMS } from '@/constants/navigation';
 
 const LIST_TAB_ID = 'list';
-const ticketPath = (ticketId) => `/request-details/${ticketId}`;
 
-/** Layout tab bar: the current list module plus one closable tab per open ticket. The URL decides the active tab. */
+/**
+ * Layout tab bar: the current app plus one closable tab per open ticket. The URL decides the app and the active tab.
+ * Renders before <Outlet />, so its app-change effect runs before RequestDetails registers a ticket tab.
+ */
 const RequestTabsBar = () => {
   const { t } = useContext(LanguageContext);
-  const { listModule, setListModule, openTicketIds, closeTicketTab } = useContext(RequestTabsContext);
+  const { listModule, changeListModule, openTicketIds, closeTicketTab } = useContext(RequestTabsContext);
   const { pathname } = useLocation();
   const navigate = useNavigate();
-  const activeTicketId = useMatch('/request-details/:ticketId')?.params.ticketId;
+  const activeTicketId = useMatch('/app/:appId/request-details/:ticketId')?.params.ticketId;
 
   // Same rule as the left menu's active item
   const currentModule = NAV_ITEMS.find((item) => pathname.startsWith(item.path));
   useEffect(() => {
-    if (currentModule) setListModule(currentModule);
-  }, [currentModule, setListModule]);
+    if (currentModule) changeListModule(currentModule);
+  }, [currentModule, changeListModule]);
 
   const tabs = [
     { id: LIST_TAB_ID, label: t(listModule.labelKey) },
     ...openTicketIds.map((ticketId) => ({ id: ticketId, label: ticketId, closable: true })),
   ];
 
-  const handleTabChange = (tabId) => navigate(tabId === LIST_TAB_ID ? listModule.path : ticketPath(tabId));
+  const handleTabChange = (tabId) =>
+    navigate(tabId === LIST_TAB_ID ? listModule.path : `${listModule.path}/request-details/${tabId}`);
 
   const handleTabClose = (ticketId) => {
     closeTicketTab(ticketId);
