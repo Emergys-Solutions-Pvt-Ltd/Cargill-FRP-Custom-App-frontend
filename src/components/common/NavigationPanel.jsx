@@ -99,11 +99,15 @@ const NavigationSidebar = () => {
 /**
  * Left navigation panel (expanded 250px / collapsed 63px) wrapped around the page content.
  * Items come from NAV_ITEMS; it always starts expanded (the collapsed state is not saved).
+ * Optional `topBar` sits flush above the content and stays visible while the content scrolls.
  */
-const NavigationPanel = ({ children }) => (
+const NavigationPanel = ({ topBar, children }) => (
   <SidebarProvider className="min-h-0 flex-1">
     <NavigationSidebar />
-    <SidebarInset className="main-content">{children}</SidebarInset>
+    <SidebarInset className="min-w-0">
+      {topBar}
+      <div className="main-content flex flex-col">{children}</div>
+    </SidebarInset>
   </SidebarProvider>
 );
 

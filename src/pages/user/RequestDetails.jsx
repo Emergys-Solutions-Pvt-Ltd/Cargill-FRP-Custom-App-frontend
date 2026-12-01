@@ -1,8 +1,9 @@
-import { useContext, useState } from 'react';
+import { useContext, useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import TicketInfoCard from '@/components/common/TicketInfoCard';
 import AccordionSection from '@/components/common/AccordionSection';
 import { LanguageContext } from '@/context/LanguageContext';
+import { RequestTabsContext } from '@/context/RequestTabsContext';
 import ticketDetailsIcon from '@/assets/icons/ticket-details.svg';
 import salesOutstandingIcon from '@/assets/icons/authorizations-sales-outstanding.svg';
 
@@ -58,9 +59,14 @@ const salesColumnKeys = [
 const RequestDetails = () => {
   const { ticketId = 'DAT-0001798862' } = useParams();
   const { t } = useContext(LanguageContext);
+  const { openTicketTab } = useContext(RequestTabsContext);
   const [salesPage, setSalesPage] = useState(1);
   const [salesLimit, setSalesLimit] = useState(10);
   const status = t('statusCancelled');
+
+  useEffect(() => {
+    openTicketTab(ticketId);
+  }, [ticketId, openTicketTab]);
 
   const salesColumns = salesColumnKeys.map((key) => ({ key, header: t(key), sortable: false }));
   const renderSalesNumber = (row) => <span className="text-link">{row.salesNumber}</span>;

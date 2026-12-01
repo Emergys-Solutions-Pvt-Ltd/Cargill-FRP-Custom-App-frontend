@@ -36,7 +36,6 @@ const appRoutes = APPS.map(app => ({
 
 export const routes = createBrowserRouter([
   { path: '/login', element: <Login /> },
-  { path: 'request-details/:ticketId?', element: <RequestDetails /> },
   {
     path: '/',
     element: (
