@@ -175,5 +175,20 @@
   "showHistory": "Show History",
   "viewHistory": "View History",
   "sampleTicketDescription": "Lorem Ipsum is simply dummy text of the printing and typesetting industry.",
-  "statusCancelled": "Cancelled"
+  "statusCancelled": "Cancelled",
+  "ticketType": "Ticket type",
+  "service": "Service",
+  "authorizationsSalesOutstanding": "Authorizations Sales Outstanding",
+  "salesNumber": "Sales Number",
+  "salesType": "Sales Type",
+  "slipNumber": "Slip Number",
+  "product": "Product",
+  "peakYear": "Peak Year",
+  "salesPrice": "Sales Price",
+  "tonsPendingToSettle": "Tons Pending to Settle",
+  "availableTons": "Available Tons",
+  "tonsToBeSettled": "Tons to Be Settled",
+  "settlementAction": "Settlement Action *",
+  "paymentAction": "Payment Action *",
+  "priorityPayment": "Priority Payment *"
 }

@@ -175,5 +175,20 @@
   "showHistory": "Mostrar Historial",
   "viewHistory": "Ver Historial",
   "sampleTicketDescription": "Lorem Ipsum es simplemente texto de relleno de la industria de la impresión y la composición tipográfica.",
-  "statusCancelled": "Cancelado"
+  "statusCancelled": "Cancelado",
+  "ticketType": "Tipo de ticket",
+  "service": "Servicio",
+  "authorizationsSalesOutstanding": "Autorizaciones de Ventas Pendientes",
+  "salesNumber": "Número de venta",
+  "salesType": "Tipo de venta",
+  "slipNumber": "Número de comprobante",
+  "product": "Producto",
+  "peakYear": "Campaña",
+  "salesPrice": "Precio de venta",
+  "tonsPendingToSettle": "Toneladas pendientes de liquidación",
+  "availableTons": "Toneladas disponibles",
+  "tonsToBeSettled": "Toneladas a liquidar",
+  "settlementAction": "Acción de liquidación *",
+  "paymentAction": "Acción de pago *",
+  "priorityPayment": "Pago prioritario *"
 }

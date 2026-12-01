@@ -12,7 +12,7 @@ import RequestDetails from './pages/user/RequestDetails';
 import { APPS } from './utils/appHelper';
 
 // One route per app in APPS (the same list the sidebar links are built from), e.g. /app/sjo/invoices
-const appRoutes = APPS.map((app) => ({
+const appRoutes = APPS.map(app => ({
   path: `app/${app.id}`,
   element: (
     <AuthRoute requireApp={app.id}>
@@ -29,21 +29,14 @@ const appRoutes = APPS.map((app) => ({
         <AuthRoute requireAdmin>
           <TeamAssignment />
         </AuthRoute>
-      ),
-    },
-  ],
+      )
+    }
+  ]
 }));
 
 export const routes = createBrowserRouter([
   { path: '/login', element: <Login /> },
-  {
-    path: '/request-details/:ticketId?',
-    element: (
-      <AuthRoute>
-        <RequestDetails />
-      </AuthRoute>
-    ),
-  },
+  { path: 'request-details/:ticketId?', element: <RequestDetails /> },
   {
     path: '/',
     element: (
@@ -54,15 +47,16 @@ export const routes = createBrowserRouter([
     children: [
       { index: true, element: <DefaultRedirect /> },
       ...appRoutes,
+      { path: 'request-details/:ticketId?', element: <RequestDetails /> },
       {
         path: 'settings',
         element: <AuthRoute requireAdmin />,
         children: [
           { index: true, element: <Navigate to="users" replace /> },
-          { path: 'users', element: <Users /> },
-        ],
-      },
-    ],
+          { path: 'users', element: <Users /> }
+        ]
+      }
+    ]
   },
-  { path: '*', element: <Navigate to="/" replace /> },
+  { path: '*', element: <Navigate to="/" replace /> }
 ]);

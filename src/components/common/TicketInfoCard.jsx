@@ -7,6 +7,7 @@ const TicketInfoCard = ({
   ticketId,
   description,
   status,
+  ticketType,
   statusVariant = 'cancelled',
 }) => {
   const { t } = useContext(LanguageContext);
@@ -17,9 +18,17 @@ const TicketInfoCard = ({
         <Typography variant="recordHeading" as="p" className="break-words">
           {ticketId}
         </Typography>
-        <Typography variant="ticketDescription" className="break-words">
-          {t('description')} - {description}
-        </Typography>
+        <div className="flex w-full flex-wrap items-center justify-between gap-x-4 gap-y-1">
+          <Typography variant="ticketDescription" className="break-words">
+            {t('description')} - {description}
+          </Typography>
+          {ticketType && (
+            <Typography variant="bodyCompact" className="text-metadata">
+              <span className="text-ticket-description">{t('ticketType')}: </span>
+              {ticketType}
+            </Typography>
+          )}
+        </div>
       </div>
       <Badge
         variant={statusVariant}
