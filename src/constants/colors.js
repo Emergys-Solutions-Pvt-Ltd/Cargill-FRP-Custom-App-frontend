@@ -25,6 +25,7 @@ const palette = {
   statusIncludedSurface: '#EDE9FE',
   textPurple: '#7C3AED',
   textBlue: '#3B82F6',
+  textPink: '#E000CE',
   statusApprovedSurface: '#E1EFFE',
   statusDestructive: '#E02424',
   red50: '#FDF2F2', // Figma Red/50
@@ -78,6 +79,7 @@ export const colors = {
   'avatar-user-foreground': palette.textPurple,
   'avatar-admin': palette.statusApprovedSurface,
   'avatar-admin-foreground': palette.textBlue,
+  'document-count': palette.textPink,
   overlay: palette.overlayBackdrop,
 
   // Legacy stylesheet uses rgba(var(--primary-rgb), alpha) for tinted primary backgrounds

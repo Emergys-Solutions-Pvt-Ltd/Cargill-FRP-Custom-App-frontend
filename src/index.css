@@ -73,6 +73,7 @@
   --color-avatar-user-foreground: var(--avatar-user-foreground);
   --color-avatar-admin: var(--avatar-admin);
   --color-avatar-admin-foreground: var(--avatar-admin-foreground);
+  --color-document-count: var(--document-count);
   --color-accent-foreground: var(--accent-foreground);
   --color-accent: var(--accent);
   --color-muted-foreground: var(--muted-foreground);

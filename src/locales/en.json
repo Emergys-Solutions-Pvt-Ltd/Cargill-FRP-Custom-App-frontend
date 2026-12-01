@@ -157,5 +157,12 @@
   "priceDifference": "Price Difference",
   "cbsQuestionAnswers": "CBS Question Ans",
   "adminObservation": "Admin Observation",
-  "commercialObservation": "Commercial Observation"
+  "commercialObservation": "Commercial Observation",
+  "download": "Download",
+  "oneDocument": "1 Document",
+  "documentCount": "{count} Documents",
+  "noFileToPreview": "No file to preview",
+  "viewEmail": "View email",
+  "viewHistory": "View history",
+  "pageCount": "{count} Page"
 }

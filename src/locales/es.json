@@ -157,5 +157,12 @@
   "priceDifference": "Diferencia de Precio",
   "cbsQuestionAnswers": "Resp. Pregunta CBS",
   "adminObservation": "Observación Administrativa",
-  "commercialObservation": "Observación Comercial"
+  "commercialObservation": "Observación Comercial",
+  "download": "Descargar",
+  "oneDocument": "1 Documento",
+  "documentCount": "{count} Documentos",
+  "noFileToPreview": "No hay ningún archivo para previsualizar",
+  "viewEmail": "Ver correo",
+  "viewHistory": "Ver historial",
+  "pageCount": "{count} Página"
 }
