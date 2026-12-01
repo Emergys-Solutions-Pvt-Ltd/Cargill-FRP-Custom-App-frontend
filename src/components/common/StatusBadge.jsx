@@ -14,10 +14,21 @@ const colorStyles = {
   neutral: 'bg-muted text-muted-foreground',
 };
 
-/** Small rounded pill: `label` is the (translated) text, `color` one of the keys above (default neutral). */
-const StatusBadge = ({ label, color = 'neutral', className }) => (
-  <Badge className={cn('rounded-full border-0', colorStyles[color] ?? colorStyles.neutral, className)}>
-    <Typography variant="labelStatus">{label}</Typography>
+// Pill sizes: small (default) for table rows and counts; large for record headers (Figma: 25px tall, 12px sides)
+const sizeStyles = {
+  small: { className: '', textVariant: 'labelStatus' },
+  large: { className: 'h-[25px] px-3', textVariant: 'labelControl' },
+};
+
+/**
+ * Rounded pill: `label` is the (translated) text, `color` one of the color keys above (default neutral),
+ * `size` small (default) or large.
+ */
+const StatusBadge = ({ label, color = 'neutral', size = 'small', className }) => (
+  <Badge
+    className={cn('rounded-full border-0', colorStyles[color] ?? colorStyles.neutral, sizeStyles[size].className, className)}
+  >
+    <Typography variant={sizeStyles[size].textVariant}>{label}</Typography>
   </Badge>
 );
 

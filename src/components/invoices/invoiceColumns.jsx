@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import StatusBadge from '@/components/common/StatusBadge';
-import { INVOICE_STATUS_COLORS } from '@/constants/invoiceStatuses';
+import { INVOICE_STATUS_COLORS } from '@/constants/invoiceConstants';
 import { formatDateTime } from '@/utils/dateUtils';
 
 // Every invoice-list column, defined once. The key is the API field (also used as the sort column).
@@ -19,7 +19,7 @@ const INVOICE_COLUMNS = {
 };
 
 /**
- * DataTable columns for the given column keys (see constants/invoiceModules.js).
+ * DataTable columns for the given column keys (see INVOICE_MODULES in constants/invoiceConstants.js).
  * The invoice ID links to the invoice (by its record `id`); dates are formatted; the status is a StatusBadge.
  */
 export const buildInvoiceColumns = (columnKeys, { t, appId }) =>
