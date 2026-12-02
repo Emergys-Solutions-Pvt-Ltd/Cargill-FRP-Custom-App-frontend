@@ -29,6 +29,7 @@ const palette = {
   statusApprovedSurface: '#E1EFFE',
   statusDestructive: '#E02424',
   red50: '#FDF2F2', // Figma Red/50
+  scrollbarThumb: '#CCCCCC',
   overlayBackdrop: '#000000', // not in Figma: shadcn's built-in overlay color
 };
 
@@ -81,6 +82,7 @@ export const colors = {
   'avatar-admin-foreground': palette.textBlue,
   'document-count': palette.textPink,
   overlay: palette.overlayBackdrop,
+  'scrollbar-thumb': palette.scrollbarThumb,
 
   // Legacy stylesheet uses rgba(var(--primary-rgb), alpha) for tinted primary backgrounds
   'primary-rgb': hexToRgbChannels(palette.brandPrimary),
