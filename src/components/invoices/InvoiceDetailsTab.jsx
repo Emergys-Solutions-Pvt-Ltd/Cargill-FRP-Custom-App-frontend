@@ -1,9 +1,9 @@
-import { useContext, useEffect, useState } from 'react';
+import { useCallback, useContext, useEffect, useState } from 'react';
 import { LanguageContext } from '@/context/LanguageContext';
 import { fetchInvoiceAttachments } from '@/services/invoiceService';
-import { fetchAttachmentLink } from '@/services/attachmentService';
+import { fetchAttachmentLink, getAttachmentErrorReason } from '@/services/attachmentService';
 import { INVOICE_DETAIL_FIELDS } from '@/constants/invoiceConstants';
-import { formatFieldValue } from '@/utils/fieldUtils';
+import { formatFieldValue } from '@/utils/invoiceDetailsUtils';
 import { cn } from '@/lib/utils';
 import SectionCard from '@/components/common/SectionCard';
 import DetailGrid from '@/components/common/DetailGrid';
@@ -11,6 +11,11 @@ import DocumentPreview from '@/components/common/DocumentPreview';
 import Button from '@/components/common/Button';
 import { PreviewIcon, ReceiptLongIcon } from '@/components/icons';
 import DownloadHistory from './DownloadHistory';
+import InvoiceEmailModal from './InvoiceEmailModal';
+
+/** True for files the browser can show in the preview frame (PDFs and images); an unknown type is tried. */
+const isPreviewableType = (contentType) =>
+  !contentType || contentType === 'application/pdf' || contentType.startsWith('image/');
 
 /** get-attachments row → DocumentPreview document. */
 const toPreviewDocument = (attachment) => ({
@@ -18,10 +23,14 @@ const toPreviewDocument = (attachment) => ({
   name: attachment.fileName,
   date: attachment.createdDate?.slice(0, 10),
   downloadCount: attachment.downloadCount,
+  canPreview: isPreviewableType(attachment.contentType),
 });
 
-// A link to show (inline) or download (attachment) one file; stable so the preview only asks again on a new selection
-const getAttachmentUrl = (doc, disposition) => fetchAttachmentLink(doc.id, disposition);
+// Message keys for the get-link failures the user can act on (see getAttachmentErrorReason)
+const ATTACHMENT_ERROR_MESSAGE_KEYS = {
+  attachmentNotFound: 'attachmentRemoved',
+  fileNotFound: 'fileUnavailable',
+};
 
 /**
  * Details tab of an invoice: the "Invoice Details" card with all of the module's fields; "Document Preview" opens
@@ -33,6 +42,7 @@ const InvoiceDetailsTab = ({ invoice, moduleCode }) => {
   const [isPreviewOpen, setIsPreviewOpen] = useState(false);
   const [documents, setDocuments] = useState([]);
   const [isLoadingDocuments, setIsLoadingDocuments] = useState(false);
+  const [isEmailOpen, setIsEmailOpen] = useState(false);
   const booleanLabels = { yes: t('yes'), no: t('no') };
 
   // The invoice's files are loaded when the preview opens
@@ -51,6 +61,31 @@ const InvoiceDetailsTab = ({ invoice, moduleCode }) => {
       isCurrent = false;
     };
   }, [isPreviewOpen, moduleCode, invoice.id]);
+
+  // A link to show (inline) or download (attachment) one file; stable so the preview only asks again on a new selection
+  const getAttachmentUrl = useCallback(async (attachmentId, disposition) => {
+    try {
+      const url = await fetchAttachmentLink(attachmentId, disposition);
+      // Asking for a download link is what records the download, so the History bubble counts it now
+      if (disposition === 'attachment') {
+        setDocuments((current) =>
+          current.map((doc) => (doc.id === attachmentId ? { ...doc, downloadCount: (doc.downloadCount ?? 0) + 1 } : doc))
+        );
+      }
+      return url;
+    } catch (error) {
+      // Deleted, or no longer on an FRP invoice: drop it from the list (the preview moves to the next file)
+      if (getAttachmentErrorReason(error) === 'attachmentNotFound') {
+        setDocuments((current) => current.filter((doc) => doc.id !== attachmentId));
+      }
+      throw error;
+    }
+  }, []);
+
+  const getAttachmentErrorMessage = (error) => {
+    const messageKey = ATTACHMENT_ERROR_MESSAGE_KEYS[getAttachmentErrorReason(error)];
+    return messageKey && t(messageKey);
+  };
 
   // Forget the files on close, so a reopened preview starts empty and only asks for links to the freshly loaded list
   const closePreview = () => {
@@ -93,14 +128,22 @@ const InvoiceDetailsTab = ({ invoice, moduleCode }) => {
             documents={documents}
             isLoading={isLoadingDocuments}
             getDocumentUrl={getAttachmentUrl}
+            getErrorMessage={getAttachmentErrorMessage}
             onClose={closePreview}
-            // TODO: open the source email (get-email) once the API is connected
-            onViewEmail={() => console.log('View email of invoice', invoice.id)}
+            onViewEmail={() => setIsEmailOpen(true)}
             renderHistory={(doc) => <DownloadHistory attachmentId={doc.id} />}
             className="absolute inset-0"
           />
         </div>
-      )}    </div>
+      )}
+
+      <InvoiceEmailModal
+        open={isEmailOpen}
+        onOpenChange={setIsEmailOpen}
+        moduleCode={moduleCode}
+        invoiceRecordId={invoice.id}
+      />
+    </div>
   );
 };
 

@@ -96,11 +96,13 @@ const FrameMessage = ({ children }) => (
 /**
  * Document preview panel: header (title, document count, close), a file selector with email / history / download
  * buttons, and the selected document in the browser's PDF viewer (it scrolls inside the viewer).
- *   documents       [{ id, name, date, downloadCount }] (date is optional, shown in the dropdown; downloadCount shows
- *                   as a bubble on the History button)
+ *   documents       [{ id, name, date, downloadCount, canPreview }] (date is optional, shown in the dropdown;
+ *                   downloadCount shows as a bubble on the History button; canPreview false = no preview link is
+ *                   asked for and the frame says to download it instead)
  *   isLoading       true while the list of documents loads
- *   getDocumentUrl  (document, disposition) => Promise<url>: 'inline' to show it, 'attachment' to download it.
+ *   getDocumentUrl  (documentId, disposition) => Promise<url>: 'inline' to show it, 'attachment' to download it.
  *                   Asked again for every selection / download (links can expire). Keep it stable (useCallback).
+ *   getErrorMessage optional (error) => text for a failed getDocumentUrl; falls back to a generic message
  *   onViewEmail     called by the Email button
  *   renderHistory   (document) => node: what the History button opens (a popover below it) for the selected document
  */
@@ -108,6 +110,7 @@ const DocumentPreview = ({
   documents,
   isLoading = false,
   getDocumentUrl,
+  getErrorMessage,
   onClose,
   onViewEmail,
   renderHistory,
@@ -117,30 +120,33 @@ const DocumentPreview = ({
   const [chosenId, setChosenId] = useState(null);
   // The chosen file, or the first one until the user picks another
   const selectedDocument = documents.find((doc) => doc.id === chosenId) ?? documents[0];
-  // Link of the shown file: { documentId, url } once loaded, url null if loading it failed
-  const [preview, setPreview] = useState({ documentId: null, url: null });
+  const selectedId = selectedDocument?.id;
+  const canPreviewSelected = selectedDocument?.canPreview !== false;
+  // Link of the shown file: { documentId, url, error } once loaded; url null and the error kept if loading it failed
+  const [preview, setPreview] = useState({ documentId: null, url: null, error: null });
 
+  // Keyed on the id (not the document object), so updating a document's details doesn't ask for a new link
   useEffect(() => {
-    if (!selectedDocument) return undefined;
+    if (!selectedId || !canPreviewSelected) return undefined;
     let isCurrent = true;
-    getDocumentUrl(selectedDocument, 'inline')
-      .then((url) => isCurrent && setPreview({ documentId: selectedDocument.id, url }))
+    getDocumentUrl(selectedId, 'inline')
+      .then((url) => isCurrent && setPreview({ documentId: selectedId, url, error: null }))
       .catch((error) => {
         console.error('Failed to get the document link', error);
-        if (isCurrent) setPreview({ documentId: selectedDocument.id, url: null });
+        if (isCurrent) setPreview({ documentId: selectedId, url: null, error });
       });
     return () => {
       isCurrent = false;
     };
-  }, [selectedDocument, getDocumentUrl]);
+  }, [selectedId, canPreviewSelected, getDocumentUrl]);
 
   const downloadSelected = async () => {
     try {
-      const url = await getDocumentUrl(selectedDocument, 'attachment');
+      const url = await getDocumentUrl(selectedDocument.id, 'attachment');
       downloadFile(url, selectedDocument.name);
     } catch (error) {
       console.error('Failed to download the document', error);
-      toast.error(t('fileDownloadFailed'));
+      toast.error(getErrorMessage?.(error) || t('fileDownloadFailed'));
     }
   };
 
@@ -151,8 +157,11 @@ const DocumentPreview = ({
   let frameContent;
   if (isLoading) frameContent = <FrameMessage>{t('loadingDocuments')}</FrameMessage>;
   else if (!selectedDocument) frameContent = <FrameMessage>{t('noFileToPreview')}</FrameMessage>;
+  else if (!canPreviewSelected) frameContent = <FrameMessage>{t('previewNotAvailable')}</FrameMessage>;
   else if (!isPreviewReady) frameContent = <FrameMessage>{t('loadingDocuments')}</FrameMessage>;
-  else if (!preview.url) frameContent = <FrameMessage>{t('fileLoadFailed')}</FrameMessage>;
+  else if (!preview.url) {
+    frameContent = <FrameMessage>{getErrorMessage?.(preview.error) || t('fileLoadFailed')}</FrameMessage>;
+  }
   else {
     frameContent = (
       // PDF viewer options: no toolbar or side panel, page fitted to the frame's width (no blank space around it)

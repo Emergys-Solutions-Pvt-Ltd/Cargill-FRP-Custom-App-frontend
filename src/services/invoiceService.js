@@ -37,6 +37,15 @@ export const fetchInvoiceAttachments = async (moduleCode, id) => {
   return response.data.data.attachments;
 };
 
+/**
+ * The email an invoice arrived with: POST /{moduleCode}/get-email { id } →
+ * { id, invoiceId, from, to: [...] | null, cc: [...] | null, subject, body, receivedAt }. `to` / `cc` are LATAM only.
+ */
+export const fetchInvoiceEmail = async (moduleCode, id) => {
+  const response = await apiClient.post(`/${moduleCode}/get-email`, { id });
+  return response.data.data;
+};
+
 /** Values for one filter dropdown (e.g. filterKey "status"): POST /{moduleCode}/get-filter-options → ["Settled", …]. */
 export const fetchFilterOptions = async (moduleCode, filterKey) => {
   const response = await apiClient.post(`/${moduleCode}/get-filter-options`, { filterKey });

@@ -58,6 +58,14 @@ export const formatTimeAgo = (value, locale, now = Date.now()) => {
   return relativeTime.format(-Math.floor(hours / 24), 'day');
 };
 
+/** Received email: ISO date-time → "26/07/2026 09:30" (day/month/year, 24-hour clock). */
+export const formatDateTimeDayFirst = (value) => {
+  const date = toDate(value);
+  return date
+    ? `${padTwo(date.getDate())}/${padTwo(date.getMonth() + 1)}/${date.getFullYear()} ${padTwo(date.getHours())}:${padTwo(date.getMinutes())}`
+    : '';
+};
+
 /** Details: ISO date-time → "01/09/2020 05:00 PM" (month/day/year). */
 export const formatDateTimeMonthFirst = (value) => {
   const date = toDate(value);

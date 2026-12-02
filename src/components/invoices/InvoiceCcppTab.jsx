@@ -1,8 +1,8 @@
 import { useContext, useEffect, useState } from 'react';
 import { LanguageContext } from '@/context/LanguageContext';
 import { fetchInvoiceCcpp } from '@/services/invoiceService';
-import { INVOICE_CCPP_COLUMNS } from '@/constants/invoiceConstants';
-import { EMPTY_FIELD_VALUE } from '@/utils/fieldUtils';
+import { INVOICE_CCPP_COLUMNS, INVOICE_MODULES } from '@/constants/invoiceConstants';
+import { EMPTY_FIELD_VALUE } from '@/utils/invoiceDetailsUtils';
 import SectionCard from '@/components/common/SectionCard';
 import DataTable from '@/components/common/DataTable';
 import { TableIcon } from '@/components/icons';
@@ -11,7 +11,7 @@ import { TableIcon } from '@/components/icons';
 const CCPP_PAGE_SIZES = [8, 16, 24];
 
 /**
- * CCPPs tab of an invoice: the "Grains CCPPs" card with the module's CCPP columns, paged by the API.
+ * CCPPs tab of an invoice: a card (title per module, e.g. "Grains CCPPs") with the module's CCPP columns, paged by the API.
  * The lines load when the tab opens (`invoiceRecordId` is the invoice's record id) and on every page change.
  */
 const InvoiceCcppTab = ({ moduleCode, invoiceRecordId }) => {
@@ -56,7 +56,7 @@ const InvoiceCcppTab = ({ moduleCode, invoiceRecordId }) => {
   };
 
   return (
-    <SectionCard icon={<TableIcon />} title={t('grainsCcpps')}>
+    <SectionCard icon={<TableIcon />} title={t(INVOICE_MODULES[moduleCode].ccppTitleKey)}>
       <DataTable
         columns={columns}
         rows={ccppLines}
