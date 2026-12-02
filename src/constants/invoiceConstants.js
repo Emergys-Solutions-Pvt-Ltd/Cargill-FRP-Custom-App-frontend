@@ -4,17 +4,21 @@
 
 // What the invoice list shows for each module (keyed by app id, see APPS in utils/appHelper.js).
 // `columns` are keys of INVOICE_COLUMNS (components/invoices/invoiceColumns.jsx), in display order.
+// `ccppTitleKey` is the locale key of the card title on the invoice's CCPPs tab.
 export const INVOICE_MODULES = {
   rso: {
     titleKey: 'rsoRequestsTitle',
+    ccppTitleKey: 'ccpps',
     columns: ['invoiceId', 'emailReceptionDate', 'status', 'firstInvoiceNumber', 'secondInvoiceNumber', 'countryStation', 'vendorName', 'cuit'],
   },
   fp: {
     titleKey: 'fpRequestsTitle',
+    ccppTitleKey: 'ccpps',
     columns: ['invoiceId', 'receptionDate', 'emailReceptionDate', 'firstInvoiceNumber', 'secondInvoiceNumber', 'countryStation', 'vendorName', 'cuit', 'status'],
   },
   lfp: {
     titleKey: 'lfpRequestsTitle',
+    ccppTitleKey: 'ccpps',
     columns: ['invoiceId', 'emailReceptionDate', 'status', 'firstInvoiceNumber', 'secondInvoiceNumber', 'countryBusiness', 'vendorName', 'taxId'],
   },
 };
@@ -118,4 +122,29 @@ export const INVOICE_CCPP_COLUMNS = [
   { key: 'cbsQuestionAnswers', labelKey: 'cbsQuestionAnswers', modules: ['rso'] },
   { key: 'adminObservation', labelKey: 'adminObservation', modules: ['rso'] },
   { key: 'commercialObservation', labelKey: 'commercialObservation', modules: ['rso'] },
+  // Freight Processing: the 24 columns of the mapping sheet "FRP CCPP" (Figma has the same), in sheet order
+  { key: 'cuit', labelKey: 'cuit', modules: ['fp'] },
+  { key: 'docLegal', labelKey: 'docLegal', modules: ['fp'] },
+  { key: 'loadFicha', labelKey: 'loadFicha', modules: ['fp'] },
+  { key: 'fecha', labelKey: 'fecha', modules: ['fp'] },
+  { key: 'bpName', labelKey: 'bpName', modules: ['fp'] },
+  { key: 'bp', labelKey: 'bp', modules: ['fp'] },
+  { key: 'tipoOperFlete', labelKey: 'tipoOperFlete', modules: ['fp'] },
+  { key: 'producto', labelKey: 'producto', modules: ['fp'] },
+  { key: 'emitDocLegal', labelKey: 'emitDocLegal', modules: ['fp'] },
+  { key: 'status', labelKey: 'status', modules: ['fp'] },
+  { key: 'valor', labelKey: 'valor', modules: ['fp'] },
+  { key: 'km', labelKey: 'km', modules: ['fp'] },
+  { key: 'toneladas', labelKey: 'toneladas', modules: ['fp'] },
+  { key: 'tarifaUnitaria', labelKey: 'tarifaUnitaria', modules: ['fp'] },
+  { key: 'kmFc', labelKey: 'kmFc', modules: ['fp'] },
+  { key: 'toneladasFc', labelKey: 'toneladasFc', modules: ['fp'] },
+  { key: 'kmDifference', labelKey: 'kmDifference', modules: ['fp'] },
+  { key: 'toneladasDifference', labelKey: 'toneladasDifference', modules: ['fp'] },
+  { key: 'tarifaUnitariaDifference', labelKey: 'tarifaUnitariaDifference', modules: ['fp'] },
+  { key: 'cbsObservation', labelKey: 'cbsObservation', modules: ['fp'] },
+  { key: 'cbsObsQuestion', labelKey: 'cbsObsQuestion', modules: ['fp'] },
+  { key: 'subtotal', labelKey: 'subtotal', modules: ['fp'] },
+  { key: 'addressTrans', labelKey: 'addressTrans', modules: ['fp'] },
+  { key: 'tarifaUnitariaFc', labelKey: 'tarifaUnitariaFc', modules: ['fp'] },
 ];
