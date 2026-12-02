@@ -182,5 +182,10 @@
   "oneDownload": "1 download",
   "downloadCountLabel": "{count} downloads",
   "justNow": "Just now",
-  "historyLoadFailed": "The history could not be loaded."
+  "historyLoadFailed": "The history could not be loaded.",
+  "enterpriseServicePortal": "Enterprise Service Portal",
+  "enterpriseServicePortalDescription": "Access and track service requests, incidents, tasks, and knowledge resources from a single centralized workspace designed to simplify enterprise support.",
+  "loginAdMessage": "This portal doesn't require username and password and uses Active Directory ID for Authentication. Kindly press the below button using your work system.",
+  "login": "Login",
+  "loginFailed": "Login failed. Please try again."
 }
