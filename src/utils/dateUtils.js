@@ -34,6 +34,30 @@ export const formatDateMonthFirst = (value) => {
   return `${month}/${day}/${year}`;
 };
 
+/** History: ISO date-time → "24 Nov 2026, 04:12 AM"; the month name follows `locale` ("en", "es"). */
+export const formatDateTimeWithMonthName = (value, locale) => {
+  const date = toDate(value);
+  if (!date) return '';
+  const month = new Intl.DateTimeFormat(locale, { month: 'short' }).format(date);
+  return `${date.getDate()} ${month} ${date.getFullYear()}, ${formatTime(date)}`;
+};
+
+/**
+ * How long ago an ISO date-time was, in `locale`: "5 minutes ago", "1 day ago" ("hace 1 día" in Spanish).
+ * Returns '' for under a minute (the caller shows "Just now") and for an empty or invalid value.
+ */
+export const formatTimeAgo = (value, locale, now = Date.now()) => {
+  const date = toDate(value);
+  if (!date) return '';
+  const minutes = Math.floor((now - date.getTime()) / 60000);
+  if (minutes < 1) return '';
+  const relativeTime = new Intl.RelativeTimeFormat(locale, { numeric: 'always' });
+  if (minutes < 60) return relativeTime.format(-minutes, 'minute');
+  const hours = Math.floor(minutes / 60);
+  if (hours < 24) return relativeTime.format(-hours, 'hour');
+  return relativeTime.format(-Math.floor(hours / 24), 'day');
+};
+
 /** Details: ISO date-time → "01/09/2020 05:00 PM" (month/day/year). */
 export const formatDateTimeMonthFirst = (value) => {
   const date = toDate(value);

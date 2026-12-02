@@ -1,4 +1,5 @@
-import { useContext, useState } from 'react';
+import { useContext, useEffect, useState } from 'react';
+import { toast } from 'react-toastify';
 import { LanguageContext } from '@/context/LanguageContext';
 import { cn } from '@/lib/utils';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
@@ -13,29 +14,11 @@ import {
 } from '@/components/icons';
 import Typography from './Typography';
 import Button from './Button';
+import CountBadge from './CountBadge';
 
 const ICON_BUTTON_CLASS = 'size-8 shrink-0 gap-0 p-0';
 
-/** "Invoice • 2 Page • 2026-07-08": the document's type, page count and date, the parts that are present. */
-const DocumentMeta = ({ document: doc }) => {
-  const { t } = useContext(LanguageContext);
-  const parts = [doc.type, doc.pageCount && t('pageCount', { count: doc.pageCount }), doc.date].filter(Boolean);
-
-  return (
-    <span className="flex flex-wrap items-center gap-x-2 text-muted-foreground">
-      {parts.map((part, index) => (
-        <span key={part} className="flex items-center gap-2">
-          {index > 0 && <span className="size-1 rounded-full bg-disabled" aria-hidden="true" />}
-          <Typography variant="bodySmall" as="span">
-            {part}
-          </Typography>
-        </span>
-      ))}
-    </span>
-  );
-};
-
-/** File dropdown of the preview: each row shows the file name and its details; the selected row is green with a ✓. */
+/** File dropdown of the preview: each row shows the file name and its date; the selected row is green with a ✓. */
 const DocumentSelect = ({ documents, selectedId, onChange }) => {
   const [isOpen, setIsOpen] = useState(false);
   const selectedDocument = documents.find((doc) => doc.id === selectedId);
@@ -80,7 +63,11 @@ const DocumentSelect = ({ documents, selectedId, onChange }) => {
                 <Typography variant="body" as="span" className={cn('truncate', isSelected ? 'text-primary' : 'text-foreground')}>
                   {doc.name}
                 </Typography>
-                <DocumentMeta document={doc} />
+                {doc.date && (
+                  <Typography variant="bodySmall" as="span" className="text-muted-foreground">
+                    {doc.date}
+                  </Typography>
+                )}
               </span>
               {isSelected && <CheckIcon className="mt-0.5 size-5 shrink-0 text-primary" />}
             </button>
@@ -92,25 +79,90 @@ const DocumentSelect = ({ documents, selectedId, onChange }) => {
 };
 
 /** Saves a file through a temporary download link. */
-const downloadDocument = ({ url, name }) => {
+const downloadFile = (url, name) => {
   const link = document.createElement('a');
   link.href = url;
   link.download = name;
   link.click();
 };
 
+/** Centered message in the document frame (loading, no files, failed). */
+const FrameMessage = ({ children }) => (
+  <div className="flex size-full items-center justify-center">
+    <Typography className="text-muted-foreground">{children}</Typography>
+  </div>
+);
+
 /**
  * Document preview panel: header (title, document count, close), a file selector with email / history / download
  * buttons, and the selected document in the browser's PDF viewer (it scrolls inside the viewer).
- * `documents`: [{ id, name, url, type, pageCount, date }] (type / pageCount / date are optional, shown in the
- * file dropdown); `onViewEmail` / `onViewHistory` are called by those buttons.
+ *   documents       [{ id, name, date, downloadCount }] (date is optional, shown in the dropdown; downloadCount shows
+ *                   as a bubble on the History button)
+ *   isLoading       true while the list of documents loads
+ *   getDocumentUrl  (document, disposition) => Promise<url>: 'inline' to show it, 'attachment' to download it.
+ *                   Asked again for every selection / download (links can expire). Keep it stable (useCallback).
+ *   onViewEmail     called by the Email button
+ *   renderHistory   (document) => node: what the History button opens (a popover below it) for the selected document
  */
-const DocumentPreview = ({ documents, onClose, onViewEmail, onViewHistory, className }) => {
+const DocumentPreview = ({
+  documents,
+  isLoading = false,
+  getDocumentUrl,
+  onClose,
+  onViewEmail,
+  renderHistory,
+  className,
+}) => {
   const { t } = useContext(LanguageContext);
-  const [selectedId, setSelectedId] = useState(documents[0]?.id ?? null);
-  const selectedDocument = documents.find((doc) => doc.id === selectedId);
+  const [chosenId, setChosenId] = useState(null);
+  // The chosen file, or the first one until the user picks another
+  const selectedDocument = documents.find((doc) => doc.id === chosenId) ?? documents[0];
+  // Link of the shown file: { documentId, url } once loaded, url null if loading it failed
+  const [preview, setPreview] = useState({ documentId: null, url: null });
+
+  useEffect(() => {
+    if (!selectedDocument) return undefined;
+    let isCurrent = true;
+    getDocumentUrl(selectedDocument, 'inline')
+      .then((url) => isCurrent && setPreview({ documentId: selectedDocument.id, url }))
+      .catch((error) => {
+        console.error('Failed to get the document link', error);
+        if (isCurrent) setPreview({ documentId: selectedDocument.id, url: null });
+      });
+    return () => {
+      isCurrent = false;
+    };
+  }, [selectedDocument, getDocumentUrl]);
+
+  const downloadSelected = async () => {
+    try {
+      const url = await getDocumentUrl(selectedDocument, 'attachment');
+      downloadFile(url, selectedDocument.name);
+    } catch (error) {
+      console.error('Failed to download the document', error);
+      toast.error(t('fileDownloadFailed'));
+    }
+  };
+
   const documentCountLabel =
     documents.length === 1 ? t('oneDocument') : t('documentCount', { count: documents.length });
+  const isPreviewReady = selectedDocument && preview.documentId === selectedDocument.id;
+
+  let frameContent;
+  if (isLoading) frameContent = <FrameMessage>{t('loadingDocuments')}</FrameMessage>;
+  else if (!selectedDocument) frameContent = <FrameMessage>{t('noFileToPreview')}</FrameMessage>;
+  else if (!isPreviewReady) frameContent = <FrameMessage>{t('loadingDocuments')}</FrameMessage>;
+  else if (!preview.url) frameContent = <FrameMessage>{t('fileLoadFailed')}</FrameMessage>;
+  else {
+    frameContent = (
+      // PDF viewer options: no toolbar or side panel, page fitted to the frame's width (no blank space around it)
+      <iframe
+        src={`${preview.url}#toolbar=0&navpanes=0&view=FitH`}
+        title={selectedDocument.name}
+        className="size-full rounded-[4px] bg-card"
+      />
+    );
+  }
 
   return (
     <section className={cn('flex min-h-0 flex-col gap-3 rounded-[12px] border border-border bg-card p-4', className)}>
@@ -119,9 +171,11 @@ const DocumentPreview = ({ documents, onClose, onViewEmail, onViewHistory, class
           {t('documentPreview')}
         </Typography>
         <div className="flex items-center gap-2">
-          <Typography variant="labelField" className="text-document-count uppercase">
-            {documentCountLabel}
-          </Typography>
+          {!isLoading && (
+            <Typography variant="labelField" className="text-document-count uppercase">
+              {documentCountLabel}
+            </Typography>
+          )}
           <Button
             icon={<CloseIcon />}
             variant="outline"
@@ -135,8 +189,8 @@ const DocumentPreview = ({ documents, onClose, onViewEmail, onViewHistory, class
 
       <div className="flex items-center justify-between gap-3">
         {/* No files: no dropdown (the frame below says "No file to preview") */}
-        {documents.length > 0 ? (
-          <DocumentSelect documents={documents} selectedId={selectedId} onChange={setSelectedId} />
+        {selectedDocument ? (
+          <DocumentSelect documents={documents} selectedId={selectedDocument.id} onChange={setChosenId} />
         ) : (
           <span />
         )}
@@ -150,42 +204,45 @@ const DocumentPreview = ({ documents, onClose, onViewEmail, onViewHistory, class
             onClick={onViewEmail}
             className={ICON_BUTTON_CLASS}
           />
-          <Button
-            icon={<HistoryIcon />}
-            variant="outline"
-            color="cancel"
-            aria-label={t('viewHistory')}
-            title={t('viewHistory')}
-            onClick={onViewHistory}
-            className={ICON_BUTTON_CLASS}
-          />
+          {/* History of the selected file (opens below the button), with its download count in a bubble (hidden at 0) */}
+          <Popover>
+            <span className="relative">
+              <PopoverTrigger asChild>
+                <Button
+                  icon={<HistoryIcon />}
+                  variant="outline"
+                  color="cancel"
+                  aria-label={t('viewHistory')}
+                  title={t('viewHistory')}
+                  disabled={!selectedDocument}
+                  className={ICON_BUTTON_CLASS}
+                />
+              </PopoverTrigger>
+              <span className="pointer-events-none absolute -top-2 -right-2">
+                <CountBadge count={selectedDocument?.downloadCount} />
+              </span>
+            </span>
+            <PopoverContent
+              align="end"
+              className="w-[440px] max-w-[calc(100vw-2rem)] gap-0 overflow-hidden rounded-[12px] border border-border p-0 shadow-[0_0_12px_0] shadow-foreground/15 ring-0"
+            >
+              {selectedDocument && renderHistory(selectedDocument)}
+            </PopoverContent>
+          </Popover>
           <Button
             icon={<DownloadIcon />}
             variant="outline"
             color="cancel"
             aria-label={t('download')}
             title={t('download')}
-            onClick={() => downloadDocument(selectedDocument)}
+            onClick={downloadSelected}
             disabled={!selectedDocument}
             className={ICON_BUTTON_CLASS}
           />
         </div>
       </div>
 
-      <div className="min-h-0 flex-1 rounded-[8px] border border-border bg-muted p-2">
-        {selectedDocument ? (
-          // PDF viewer options: no toolbar or side panel, page fitted to the frame's width (no blank space around it)
-          <iframe
-            src={`${selectedDocument.url}#toolbar=0&navpanes=0&view=FitH`}
-            title={selectedDocument.name}
-            className="size-full rounded-[4px] bg-card"
-          />
-        ) : (
-          <div className="flex size-full items-center justify-center">
-            <Typography className="text-muted-foreground">{t('noFileToPreview')}</Typography>
-          </div>
-        )}
-      </div>
+      <div className="min-h-0 flex-1 rounded-[8px] border border-border bg-muted p-2">{frameContent}</div>
     </section>
   );
 };
