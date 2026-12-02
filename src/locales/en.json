@@ -195,10 +195,16 @@
   "loadingDocuments": "Loading...",
   "fileLoadFailed": "The file could not be loaded.",
   "fileDownloadFailed": "The file could not be downloaded. Please try again.",
+  "fileUnavailable": "File unavailable.",
+  "attachmentRemoved": "This file is no longer available and was removed from the list.",
+  "previewNotAvailable": "Preview is not available for this file type. Use Download to open it.",
   "downloadHistory": "Download History",
   "noDownloadsYet": "No downloads yet",
   "oneDownload": "1 download",
   "downloadCountLabel": "{count} downloads",
   "justNow": "Just now",
-  "historyLoadFailed": "The history could not be loaded."
+  "historyLoadFailed": "The history could not be loaded.",
+  "receivedEmail": "Received Email",
+  "emailTo": "To:",
+  "emailCc": "Cc:"
 }

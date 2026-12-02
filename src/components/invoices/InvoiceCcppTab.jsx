@@ -2,7 +2,7 @@ import { useContext, useEffect, useState } from 'react';
 import { LanguageContext } from '@/context/LanguageContext';
 import { fetchInvoiceCcpp } from '@/services/invoiceService';
 import { INVOICE_CCPP_COLUMNS, INVOICE_MODULES } from '@/constants/invoiceConstants';
-import { EMPTY_FIELD_VALUE } from '@/utils/fieldUtils';
+import { EMPTY_FIELD_VALUE } from '@/utils/invoiceDetailsUtils';
 import SectionCard from '@/components/common/SectionCard';
 import DataTable from '@/components/common/DataTable';
 import { TableIcon } from '@/components/icons';

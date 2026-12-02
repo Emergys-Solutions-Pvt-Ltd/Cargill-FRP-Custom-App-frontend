@@ -195,10 +195,16 @@
   "loadingDocuments": "Cargando...",
   "fileLoadFailed": "No se pudo cargar el archivo.",
   "fileDownloadFailed": "No se pudo descargar el archivo. Inténtelo de nuevo.",
+  "fileUnavailable": "Archivo no disponible.",
+  "attachmentRemoved": "Este archivo ya no está disponible y se quitó de la lista.",
+  "previewNotAvailable": "La vista previa no está disponible para este tipo de archivo. Use Descargar para abrirlo.",
   "downloadHistory": "Historial de Descargas",
   "noDownloadsYet": "Todavía no hay descargas",
   "oneDownload": "1 descarga",
   "downloadCountLabel": "{count} descargas",
   "justNow": "Justo ahora",
-  "historyLoadFailed": "No se pudo cargar el historial."
+  "historyLoadFailed": "No se pudo cargar el historial.",
+  "receivedEmail": "Correo Recibido",
+  "emailTo": "Para:",
+  "emailCc": "CC:"
 }

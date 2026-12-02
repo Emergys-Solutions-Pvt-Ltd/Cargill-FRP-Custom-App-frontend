@@ -49,7 +49,7 @@ export const INVOICE_STATUS_COLORS = {
 // ─── Details tab fields ──────────────────────────────────────────────────────────
 
 // Fields of the invoice Details tab, in screen order. `key` is the field in the get-invoice-details response,
-// `labelKey` the locale key, `type` how the value is shown (see formatFieldValue in utils/fieldUtils.js),
+// `labelKey` the locale key, `type` how the value is shown (see formatFieldValue in utils/invoiceDetailsUtils.js),
 // and `modules` the invoice modules (rso, fp, lfp) that show the field. Add a module, or a new field, as needed.
 // A field whose position differs between modules is listed once per position (e.g. invoiceNoOfLines).
 export const INVOICE_DETAIL_FIELDS = [
