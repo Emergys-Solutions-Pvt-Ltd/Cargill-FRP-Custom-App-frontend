@@ -108,3 +108,35 @@
     @apply font-sans;
   }
 }
+/* ================================
+   Global Scrollbar
+================================ */
+ 
+/* Firefox */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: #303033 transparent;
+}
+ 
+/* Chrome, Edge, Safari */
+html::-webkit-scrollbar {
+  width:  10px;
+  height: 10px;
+ 
+}
+ 
+html::-webkit-scrollbar-track {
+  background: transparent;
+}
+ 
+html::-webkit-scrollbar-thumb {
+  background: #303033;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background-clip: content-box;
+}
+ 
+html::-webkit-scrollbar-thumb:hover {
+  background: #3a3a3d;
+  background-clip: content-box;
+}

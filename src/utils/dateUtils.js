@@ -34,6 +34,14 @@ export const formatDateMonthFirst = (value) => {
   return `${month}/${day}/${year}`;
 };
 
+/** LATAM CCPPs: date-only value ("2025-04-30") → "30-04-2025" (day-month-year), read as text like above. */
+export const formatDateDayFirst = (value) => {
+  const match = /^(\d{4})-(\d{2})-(\d{2})/.exec(value ?? '');
+  if (!match) return '';
+  const [, year, month, day] = match;
+  return `${day}-${month}-${year}`;
+};
+
 /** History: ISO date-time → "24 Nov 2026, 04:12 AM"; the month name follows `locale` ("en", "es"). */
 export const formatDateTimeWithMonthName = (value, locale) => {
   const date = toDate(value);

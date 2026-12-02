@@ -21,6 +21,10 @@ const variantStyles = {
   errorTitle: 'text-[30px] font-normal uppercase leading-normal tracking-[0.15em]',
   errorCode: 'text-[120px] font-bold leading-none tracking-[-0.12em]',
   caption: 'text-[10px] leading-tight',
+  // Login page
+  displayHeading: 'text-[53px] font-normal leading-none',
+  loginTitle: 'text-[26px] font-bold leading-[1.61] text-heading',
+  loginMessage: 'text-base leading-[1.61]',
 };
 
 const defaultTags = {
@@ -31,6 +35,9 @@ const defaultTags = {
   bodyCompact: 'p',
   supporting: 'p',
   bodySmall: 'p',
+  displayHeading: 'h1',
+  loginTitle: 'h2',
+  loginMessage: 'p',
 };
 
 /** Renders text in one of the design-system styles; `as` overrides the HTML tag. */
