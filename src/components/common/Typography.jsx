@@ -13,6 +13,7 @@ const variantStyles = {
   tableHeading: 'text-xs font-semibold leading-normal',
   labelField: 'text-xs font-medium leading-[18px]',
   bodySmall: 'text-xs leading-normal',
+  labelTabActive: 'text-xs font-medium leading-normal',
   labelStatus: 'text-[11px] font-medium leading-normal',
   userName: 'text-sm font-semibold leading-[14px]',
   userRole: 'text-[11px] leading-3',

@@ -1,6 +1,7 @@
 import { useContext, useEffect, useState } from 'react';
 import { useOutletContext, useParams } from 'react-router-dom';
 import { LanguageContext } from '@/context/LanguageContext';
+import { RequestTabsContext } from '@/context/RequestTabsContext';
 import { fetchInvoiceDetails } from '@/services/invoiceService';
 import { INVOICE_STATUS_COLORS } from '@/constants/invoiceConstants';
 import Typography from '@/components/common/Typography';
@@ -21,6 +22,7 @@ const InvoiceDetails = () => {
   const { appId } = useOutletContext();
   const { invoiceId: recordId } = useParams();
   const { t } = useContext(LanguageContext);
+  const { openTicketTab } = useContext(RequestTabsContext);
 
   const [invoice, setInvoice] = useState(null);
   const [loadState, setLoadState] = useState('loading'); // 'loading' | 'loaded' | 'notFound' | 'error'
@@ -33,6 +35,7 @@ const InvoiceDetails = () => {
         if (!isCurrent) return;
         setInvoice(details);
         setLoadState('loaded');
+        openTicketTab({ id: recordId, label: details.invoiceId });
       })
       .catch((error) => {
         if (!isCurrent) return;
@@ -42,7 +45,7 @@ const InvoiceDetails = () => {
     return () => {
       isCurrent = false;
     };
-  }, [appId, recordId]);
+  }, [appId, recordId, openTicketTab]);
 
   if (loadState === 'notFound') return <NotFound />;
   if (loadState !== 'loaded') {

@@ -117,15 +117,19 @@ const NavigationSidebar = () => {
  * Left navigation panel (expanded 250px / collapsed 63px) wrapped around the page content.
  * Items come from NAV_ITEMS; it always starts expanded (the collapsed state is not saved).
  * A page can hide it with useHideNavigation (e.g. the "Page not found" screen).
+ * Optional `topBar` is drawn edge to edge above the content and stays at the top while the content scrolls.
  */
-const NavigationPanel = ({ children }) => {
+const NavigationPanel = ({ topBar, children }) => {
   const [isHidden, setIsHidden] = useState(false);
 
   return (
     <NavigationContext.Provider value={setIsHidden}>
       <SidebarProvider className="min-h-0 flex-1">
         {!isHidden && <NavigationSidebar />}
-        <SidebarInset className="min-w-0 overflow-y-auto px-7 pt-6 pb-8">{children}</SidebarInset>
+        <SidebarInset className="min-w-0 overflow-y-auto">
+          {topBar}
+          <div className="flex flex-1 flex-col px-7 pt-6 pb-8">{children}</div>
+        </SidebarInset>
       </SidebarProvider>
     </NavigationContext.Provider>
   );
