@@ -7,7 +7,7 @@ import AppLayout from './components/AppLayout';
 import DefaultRedirect from './components/DefaultRedirect';
 import InvoiceList from './pages/app/InvoiceList';
 import InvoiceDetails from './pages/app/InvoiceDetails';
-import Users from './pages/settings/Users';
+import Admin from './pages/settings/Admin';
 import NotFound from './components/common/NotFound';
 import { APPS } from './utils/appHelper';
 
@@ -43,7 +43,7 @@ export const routes = createBrowserRouter([
         element: <AuthRoute requireAdmin />,
         children: [
           { index: true, element: <Navigate to="users" replace /> },
-          { path: 'users', element: <Users /> },
+          { path: 'users', element: <Admin /> },
         ],
       },
       // Any other address: "Page not found" inside the app layout (signed-out users go to login first)
