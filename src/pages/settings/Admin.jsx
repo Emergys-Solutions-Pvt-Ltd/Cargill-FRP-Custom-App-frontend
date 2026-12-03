@@ -2,6 +2,7 @@ import { useState, useEffect, useContext } from 'react';
 import { toast } from 'react-toastify';
 import { AddIcon, AdminPanelSettingsIcon } from '@/components/icons';
 import { apiClient } from '@/services/network.service';
+import { fetchUsers } from '@/services/rbacService';
 import { AuthContext } from '@/context/AuthContext';
 import { LanguageContext } from '@/context/LanguageContext';
 import PageHeader from '@/components/common/PageHeader';
@@ -15,7 +16,7 @@ import ConfirmDialog from '@/components/common/ConfirmDialog';
 import UserFormModal from '@/components/users/UserFormModal';
 
 /** Admin > Access Control: list of platform users with Add / Edit / Delete. */
-const Users = () => {
+const Admin = () => {
   const { t } = useContext(LanguageContext);
   const { user: currentUser } = useContext(AuthContext);
 
@@ -38,10 +39,10 @@ const Users = () => {
     const timer = setTimeout(async () => {
       setLoading(true);
       try {
-        const response = await apiClient.get('/users', { params: { search: searchQuery, page, limit } });
-        setUsers(response.data.data || []);
-        setTotalItems(response.data.totalItems || 0);
-        setTotalPages(response.data.totalPages || 1);
+        const { users: pageUsers, pagination } = await fetchUsers({ page, pageSize: limit, globalSearch: searchQuery });
+        setUsers(pageUsers);
+        setTotalItems(pagination.total);
+        setTotalPages(Math.max(pagination.totalPages, 1));
       } catch (error) {
         console.error('Failed to fetch users', error);
       } finally {
@@ -79,7 +80,8 @@ const Users = () => {
     setPage(1);
   };
 
-  const isSelf = (user) => user.id === currentUser?.id;
+  // The signed-in profile (verify-access) carries the same userId as the get-users rows
+  const isSelf = (user) => user.id === currentUser?.userId;
 
   const columns = [
     { key: 'role', header: t('userRole'), sortable: false, render: (user) => t(user.role === 'Admin' ? 'roleAdmin' : 'roleUser') },
@@ -172,4 +174,4 @@ const Users = () => {
   );
 };
 
-export default Users;
+export default Admin;
