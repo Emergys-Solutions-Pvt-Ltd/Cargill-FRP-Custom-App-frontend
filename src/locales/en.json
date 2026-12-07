@@ -239,5 +239,8 @@
   "invalidMobileNumber": "Please enter a valid 10-digit mobile number",
   "saveUserFailed": "The user could not be saved. Please try again.",
   "usersLoadFailed": "The users could not be loaded. Please try again.",
+  "userAddedSuccess": "User Added Successfully!",
+  "detailsUpdatedSuccess": "Details Updated Successfully!",
+  "userDeletedSuccess": "User Deleted Successfully!",
   "actionFailed": "The action could not be completed. Please try again."
 }

@@ -1,5 +1,4 @@
 import { useContext, useState } from 'react';
-import { toast } from 'react-toastify';
 import { LanguageContext } from '@/context/LanguageContext';
 import { addUser, updateUser } from '@/services/rbacService';
 import { isValidEmail, isValidMobileNumber } from '@/utils/validationUtils';
@@ -7,6 +6,7 @@ import Modal from '@/components/common/Modal';
 import FormField from '@/components/common/FormField';
 import TextInput from '@/components/common/TextInput';
 import Select from '@/components/common/Select';
+import showToast from '@/components/common/showToast';
 
 const EMPTY_USER_FORM = { role: '', name: '', email: '', mobileNumber: '' };
 const NO_FIELDS_TOUCHED = { email: false, mobileNumber: false };
@@ -20,7 +20,7 @@ const toFormValues = (user) =>
  * Add / Edit user modal (Figma): User Role, User Name*, Email*, Mobile Number.
  * Add mode (`user` is null): empty form, "Add" enabled once role, name and a valid email are filled.
  * Edit mode (`user` given): prefilled, email locked, "Save" enabled once something changed.
- * Email and mobile number errors show after the field is left. On success the backend message is shown
+ * Email and mobile number errors show after the field is left. On success a translated message is shown
  * and `onSaved` is called. Give it a `key` per user so the form restarts for each one.
  */
 const UserFormModal = ({ open, onOpenChange, user = null, onSaved }) => {
@@ -66,12 +66,13 @@ const UserFormModal = ({ open, onOpenChange, user = null, onSaved }) => {
   const handleConfirm = async () => {
     setIsSaving(true);
     try {
-      const message = isEditMode ? await updateUser({ ...formValues, id: user.id }) : await addUser(formValues);
-      toast.success(message);
+      if (isEditMode) await updateUser({ ...formValues, id: user.id });
+      else await addUser(formValues);
+      showToast(t(isEditMode ? 'detailsUpdatedSuccess' : 'userAddedSuccess'));
       onSaved?.();
       handleOpenChange(false);
     } catch (error) {
-      toast.error(error.response?.data?.message || t('saveUserFailed'));
+      showToast(error.response?.data?.message || t('saveUserFailed'));
     } finally {
       setIsSaving(false);
     }

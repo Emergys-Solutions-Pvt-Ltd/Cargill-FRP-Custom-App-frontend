@@ -239,5 +239,8 @@
   "invalidMobileNumber": "Ingrese un número de móvil válido de 10 dígitos",
   "saveUserFailed": "No se pudo guardar el usuario. Inténtelo de nuevo.",
   "usersLoadFailed": "No se pudieron cargar los usuarios. Inténtelo de nuevo.",
+  "userAddedSuccess": "¡Usuario agregado correctamente!",
+  "detailsUpdatedSuccess": "¡Detalles actualizados correctamente!",
+  "userDeletedSuccess": "¡Usuario eliminado correctamente!",
   "actionFailed": "No se pudo completar la acción. Inténtelo de nuevo."
 }

@@ -75,6 +75,9 @@
   --color-avatar-admin-foreground: var(--avatar-admin-foreground);
   --color-document-count: var(--document-count);
   --color-scrollbar-thumb: var(--scrollbar-thumb);
+  --color-toast: var(--toast);
+  --color-toast-foreground: var(--toast-foreground);
+  --shadow-toast: 0px 16px 20px -8px var(--toast-shadow);
   --color-accent-foreground: var(--accent-foreground);
   --color-accent: var(--accent);
   --color-muted-foreground: var(--muted-foreground);

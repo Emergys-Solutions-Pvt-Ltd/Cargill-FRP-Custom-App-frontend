@@ -22,6 +22,7 @@ const variantStyles = {
   errorTitle: 'text-[30px] font-normal uppercase leading-normal tracking-[0.15em]',
   errorCode: 'text-[120px] font-bold leading-none tracking-[-0.12em]',
   caption: 'text-[10px] leading-tight',
+  toastMessage: 'text-sm font-semibold leading-[22px] align-middle',
   // Login page
   displayHeading: 'text-[53px] font-normal leading-none',
   loginTitle: 'text-[26px] font-bold leading-[1.61] text-heading',

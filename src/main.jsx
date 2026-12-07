@@ -6,7 +6,7 @@ import { colors } from "./constants/colors";
 import { LanguageProvider } from "./context/LanguageContext";
 import ErrorBoundary from "./components/error/ErrorBoundary";
 import { AuthProvider } from "./context/AuthContext";
-import { ToastContainer } from "react-toastify";
+import Toaster from "./components/common/Toaster";
 // Expose the color constants as CSS variables for the Tailwind / shadcn theme
 Object.entries(colors).forEach(([name, value]) =>
   document.documentElement.style.setProperty(`--${name}`, value),
@@ -15,7 +15,7 @@ Object.entries(colors).forEach(([name, value]) =>
 createRoot(document.getElementById("root")).render(
   <StrictMode>
     <LanguageProvider>
-      <ToastContainer />
+      <Toaster />
       <ErrorBoundary>
         <AuthProvider>
           <App />

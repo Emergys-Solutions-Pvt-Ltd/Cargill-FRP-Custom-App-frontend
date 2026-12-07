@@ -1,5 +1,4 @@
 import { useState, useEffect, useContext } from 'react';
-import { toast } from 'react-toastify';
 import { AddIcon, AdminPanelSettingsIcon } from '@/components/icons';
 import { fetchUsers, deleteUsers } from '@/services/rbacService';
 import { LanguageContext } from '@/context/LanguageContext';
@@ -11,6 +10,7 @@ import DataTable from '@/components/common/DataTable';
 import Avatar from '@/components/common/Avatar';
 import ActionMenu from '@/components/common/ActionMenu';
 import ConfirmDialog from '@/components/common/ConfirmDialog';
+import showToast from '@/components/common/showToast';
 import UserFormModal from '@/components/users/UserFormModal';
 
 /** Admin > Access Control: list of platform users with Add / Edit / Delete. */
@@ -41,7 +41,7 @@ const Admin = () => {
         setTotalItems(pagination.total);
         setTotalPages(Math.max(pagination.totalPages, 1));
       } catch (error) {
-        toast.error(error.response?.data?.message || t('usersLoadFailed'));
+        showToast(error.response?.data?.message || t('usersLoadFailed'));
       } finally {
         setLoading(false);
       }
@@ -58,11 +58,11 @@ const Admin = () => {
   };
 
   const handleDelete = async () => {
-    const message = await deleteUsers([deleting.id]);
+    await deleteUsers([deleting.id]);
     // Deleting the only row of a later page: go back one page (the page change reloads the list)
     if (users.length === 1 && page > 1) setPage(page - 1);
     else reloadUsers();
-    toast.success(message);
+    showToast(t('userDeletedSuccess'));
   };
 
   const changeSearch = (event) => {
