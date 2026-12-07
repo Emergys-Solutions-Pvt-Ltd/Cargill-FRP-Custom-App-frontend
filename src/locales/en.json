@@ -52,7 +52,7 @@
   "editUser": "Edit User",
   "deleteUser": "Delete user",
   "confirmDeleteUser": "Delete {name}? Invoices they created and their team history are kept.",
-  "cannotDeleteSelf": "You cannot delete your own account",
+  "cannotDeleteAdmin": "Admin users cannot be deleted",
   "granted": "Granted",
   "noAccess": "No Access",
   "edit": "Edit",
@@ -62,7 +62,6 @@
   "working": "Working...",
   "saveChanges": "Save Changes",
   "created": "created",
-  "updated": "updated",
   "none": "None",
   "filter": "Filter",
   "filters": "Filters",
@@ -235,5 +234,13 @@
   "loginFailed": "Login failed. Please try again.",
   "receivedEmail": "Received Email",
   "emailTo": "To:",
-  "emailCc": "Cc:"
+  "emailCc": "Cc:",
+  "invalidEmail": "Please enter a valid email address",
+  "invalidMobileNumber": "Please enter a valid 10-digit mobile number",
+  "saveUserFailed": "The user could not be saved. Please try again.",
+  "usersLoadFailed": "The users could not be loaded. Please try again.",
+  "userAddedSuccess": "User Added Successfully!",
+  "detailsUpdatedSuccess": "Details Updated Successfully!",
+  "userDeletedSuccess": "User Deleted Successfully!",
+  "actionFailed": "The action could not be completed. Please try again."
 }

@@ -31,6 +31,8 @@ const palette = {
   red50: '#FDF2F2', // Figma Red/50
   scrollbarThumb: '#CCCCCC',
   overlayBackdrop: '#000000', // not in Figma: shadcn's built-in overlay color
+  toastSurface: '#2D3438',
+  toastShadow: '#0305121A',
 };
 
 export const colors = {
@@ -83,6 +85,9 @@ export const colors = {
   'document-count': palette.textPink,
   overlay: palette.overlayBackdrop,
   'scrollbar-thumb': palette.scrollbarThumb,
+  toast: palette.toastSurface,
+  'toast-foreground': palette.surfaceDefault,
+  'toast-shadow': palette.toastShadow,
 
   // Legacy stylesheet uses rgba(var(--primary-rgb), alpha) for tinted primary backgrounds
   'primary-rgb': hexToRgbChannels(palette.brandPrimary),

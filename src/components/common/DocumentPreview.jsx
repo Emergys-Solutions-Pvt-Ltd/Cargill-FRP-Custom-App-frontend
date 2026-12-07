@@ -1,5 +1,4 @@
 import { useContext, useEffect, useState } from 'react';
-import { toast } from 'react-toastify';
 import { LanguageContext } from '@/context/LanguageContext';
 import { cn } from '@/lib/utils';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
@@ -13,6 +12,7 @@ import {
   MailIcon,
 } from '@/components/icons';
 import Typography from './Typography';
+import showToast from './showToast';
 import Button from './Button';
 import CountBadge from './CountBadge';
 
@@ -146,7 +146,7 @@ const DocumentPreview = ({
       downloadFile(url, selectedDocument.name);
     } catch (error) {
       console.error('Failed to download the document', error);
-      toast.error(getErrorMessage?.(error) || t('fileDownloadFailed'));
+      showToast(getErrorMessage?.(error) || t('fileDownloadFailed'));
     }
   };
 

@@ -23,7 +23,7 @@ const ConfirmDialog = ({ title, message, confirmLabel, onConfirm, onClose, icon:
       await onConfirm();
       onClose();
     } catch (err) {
-      setError(err.response?.data?.message || err.message || 'Action failed');
+      setError(err.response?.data?.message || t('actionFailed'));
     } finally {
       setBusy(false);
     }
@@ -57,7 +57,7 @@ const ConfirmDialog = ({ title, message, confirmLabel, onConfirm, onClose, icon:
             <Button text={t('cancel')} variant="outline" color="cancel" disabled={busy} />
           </DialogClose>
           <Button
-            text={busy ? t('working', 'Working...') : confirmLabel || t('delete', 'Delete')}
+            text={busy ? t('working') : confirmLabel || t('delete')}
             color="delete"
             onClick={handleConfirm}
             disabled={busy}

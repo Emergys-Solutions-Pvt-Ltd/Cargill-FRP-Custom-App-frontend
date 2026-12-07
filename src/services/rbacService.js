@@ -23,3 +23,37 @@ export const fetchUsers = async ({ page, pageSize, globalSearch }) => {
   const { users, pagination } = response.data.data;
   return { users: users.map(toUser), pagination };
 };
+
+// User modal role → backend roleCode
+const ROLE_TO_API = { Admin: 'sysadmin', User: 'user' };
+
+/** POST /rbac/add-user. Returns the backend message. */
+export const addUser = async ({ role, name, email, mobileNumber }) => {
+  const response = await apiClient.post('/rbac/add-user', {
+    roleCode: ROLE_TO_API[role],
+    userName: name.trim(),
+    email: email.trim(),
+    phoneNo: mobileNumber.trim(),
+  });
+  return response.data.message;
+};
+
+/**
+ * POST /rbac/edit-user (email is not editable here). The backend refuses an admin changing their own role (422)
+ * and demoting the last admin (409); its message is shown. Returns the backend message.
+ */
+export const updateUser = async ({ id, role, name, mobileNumber }) => {
+  const response = await apiClient.post('/rbac/edit-user', {
+    userId: id,
+    roleCode: ROLE_TO_API[role],
+    userName: name.trim(),
+    phoneNo: mobileNumber.trim(),
+  });
+  return response.data.message;
+};
+
+/** POST /rbac/delete-users { userIds }. Returns the backend message. */
+export const deleteUsers = async (userIds) => {
+  const response = await apiClient.post('/rbac/delete-users', { userIds });
+  return response.data.message;
+};

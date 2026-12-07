@@ -38,4 +38,5 @@ export {
   X as CloseIcon,
   Search as SearchIcon,
   LogOut as LogoutIcon,
+  TriangleAlert as WarningIcon,
 } from 'lucide-react';
