@@ -1,9 +1,7 @@
 import { useState, useEffect, useContext } from 'react';
 import { toast } from 'react-toastify';
 import { AddIcon, AdminPanelSettingsIcon } from '@/components/icons';
-import { apiClient } from '@/services/network.service';
-import { fetchUsers } from '@/services/rbacService';
-import { AuthContext } from '@/context/AuthContext';
+import { fetchUsers, deleteUsers } from '@/services/rbacService';
 import { LanguageContext } from '@/context/LanguageContext';
 import PageHeader from '@/components/common/PageHeader';
 import SectionCard from '@/components/common/SectionCard';
@@ -18,7 +16,6 @@ import UserFormModal from '@/components/users/UserFormModal';
 /** Admin > Access Control: list of platform users with Add / Edit / Delete. */
 const Admin = () => {
   const { t } = useContext(LanguageContext);
-  const { user: currentUser } = useContext(AuthContext);
 
   // Server-side search and paging
   const [searchQuery, setSearchQuery] = useState('');
@@ -44,19 +41,15 @@ const Admin = () => {
         setTotalItems(pagination.total);
         setTotalPages(Math.max(pagination.totalPages, 1));
       } catch (error) {
-        console.error('Failed to fetch users', error);
+        toast.error(error.response?.data?.message || t('usersLoadFailed'));
       } finally {
         setLoading(false);
       }
     }, 250);
     return () => clearTimeout(timer);
-  }, [searchQuery, page, limit, reloadKey]);
+  }, [searchQuery, page, limit, reloadKey, t]);
 
-  // UI only for now: the edited values replace the user in the list (nothing is sent to the backend yet)
-  const handleUserSaved = (updatedUser) => {
-    setUsers((prev) => prev.map((u) => (u.id === updatedUser.id ? updatedUser : u)));
-    toast.success(`${updatedUser.name} ${t('updated')}`);
-  };
+  const reloadUsers = () => setReloadKey((k) => k + 1);
 
   const closeUserModal = (isOpen) => {
     if (isOpen) return;
@@ -65,9 +58,11 @@ const Admin = () => {
   };
 
   const handleDelete = async () => {
-    const response = await apiClient.delete(`/users/${deleting.id}`);
-    setReloadKey((k) => k + 1);
-    toast.success(response.data.message);
+    const message = await deleteUsers([deleting.id]);
+    // Deleting the only row of a later page: go back one page (the page change reloads the list)
+    if (users.length === 1 && page > 1) setPage(page - 1);
+    else reloadUsers();
+    toast.success(message);
   };
 
   const changeSearch = (event) => {
@@ -80,8 +75,8 @@ const Admin = () => {
     setPage(1);
   };
 
-  // The signed-in profile (verify-access) carries the same userId as the get-users rows
-  const isSelf = (user) => user.id === currentUser?.userId;
+  // Admins (including the signed-in user) cannot be deleted
+  const isAdminUser = (user) => user.role === 'Admin';
 
   const columns = [
     { key: 'role', header: t('userRole'), sortable: false, render: (user) => t(user.role === 'Admin' ? 'roleAdmin' : 'roleUser') },
@@ -111,8 +106,8 @@ const Admin = () => {
               label: t('delete'),
               onClick: () => setDeleting(user),
               isDestructive: true,
-              disabled: isSelf(user),
-              title: isSelf(user) ? t('cannotDeleteSelf') : undefined,
+              disabled: isAdminUser(user),
+              title: isAdminUser(user) ? t('cannotDeleteAdmin') : undefined,
             },
           ]}
         />
@@ -158,7 +153,7 @@ const Admin = () => {
         open={isAddUserOpen || editing !== null}
         onOpenChange={closeUserModal}
         user={editing}
-        onSave={handleUserSaved}
+        onSaved={reloadUsers}
       />
 
       {deleting && (

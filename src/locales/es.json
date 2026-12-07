@@ -52,7 +52,7 @@
   "editUser": "Editar Usuario",
   "deleteUser": "Eliminar usuario",
   "confirmDeleteUser": "¿Eliminar a {name}? Se conservan las facturas que creó y su historial de equipos.",
-  "cannotDeleteSelf": "No puede eliminar su propia cuenta",
+  "cannotDeleteAdmin": "Los usuarios administradores no se pueden eliminar",
   "granted": "Otorgado",
   "noAccess": "Sin Acceso",
   "edit": "Editar",
@@ -62,7 +62,6 @@
   "working": "Procesando...",
   "saveChanges": "Guardar Cambios",
   "created": "creado",
-  "updated": "actualizado",
   "none": "Ninguno",
   "filter": "Filtrar",
   "filters": "Filtros",
@@ -235,5 +234,10 @@
   "loginFailed": "No se pudo iniciar sesión. Inténtelo de nuevo.",
   "receivedEmail": "Correo Recibido",
   "emailTo": "Para:",
-  "emailCc": "CC:"
+  "emailCc": "CC:",
+  "invalidEmail": "Ingrese un correo electrónico válido",
+  "invalidMobileNumber": "Ingrese un número de móvil válido de 10 dígitos",
+  "saveUserFailed": "No se pudo guardar el usuario. Inténtelo de nuevo.",
+  "usersLoadFailed": "No se pudieron cargar los usuarios. Inténtelo de nuevo.",
+  "actionFailed": "No se pudo completar la acción. Inténtelo de nuevo."
 }
