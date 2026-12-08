@@ -69,6 +69,7 @@
   --color-overlay: var(--overlay);
   --color-remove-user-background: var(--remove-user-background);
   --color-accordion-icon: var(--accordion-icon);
+  --color-row-hover: var(--row-hover);
   --color-avatar-user: var(--avatar-user);
   --color-avatar-user-foreground: var(--avatar-user-foreground);
   --color-avatar-admin: var(--avatar-admin);

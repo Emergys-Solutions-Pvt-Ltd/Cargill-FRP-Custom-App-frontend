@@ -102,7 +102,7 @@ const DataTable = ({
               </TableRow>
             ) : (
               sortedRows.map((row) => (
-                <TableRow key={row[rowKey]}>
+                <TableRow key={row[rowKey]} className="hover:bg-row-hover">
                   {columns.map((column) => (
                     <TableCell key={column.key} className={cn('h-11 px-3', column.className)}>
                       {column.render ? column.render(row) : isEmptyValue(row[column.key]) ? '-' : row[column.key]}
