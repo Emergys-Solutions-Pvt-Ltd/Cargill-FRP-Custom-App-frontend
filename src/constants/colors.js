@@ -78,7 +78,7 @@ export const colors = {
   approved: palette.statusApprovedSurface,
   'remove-user-background': palette.red50,
   'accordion-icon': palette.surfaceMint,
-  'row-hover': palette.surfaceCanvas,
+  'row-hover': palette.surfaceHover,
   'avatar-user': palette.statusIncludedSurface,
   'avatar-user-foreground': palette.textPurple,
   'avatar-admin': palette.statusApprovedSurface,
