@@ -54,7 +54,7 @@ const DataTable = ({
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="overflow-hidden rounded-lg border border-border bg-card">
+      <div className="@container overflow-hidden rounded-lg border border-border bg-card">
         <Table>
           <TableHeader>
             <TableRow className="hover:bg-transparent">
@@ -93,8 +93,9 @@ const DataTable = ({
           <TableBody>
             {statusMessage ? (
               <TableRow className="hover:bg-transparent">
-                <TableCell colSpan={columns.length} className="py-10 text-center text-muted-foreground">
-                  <Typography as="span" variant="body">
+                <TableCell colSpan={columns.length} className="p-0">
+                  {/* Pinned to the visible width (the card's), so it stays centred in view on wide tables (e.g. 30 CCPP columns) */}
+                  <Typography as="div" variant="body" className="sticky left-0 w-[100cqw] py-10 text-center text-muted-foreground">
                     {statusMessage}
                   </Typography>
                 </TableCell>
