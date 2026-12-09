@@ -11,7 +11,7 @@ import { RequestTabsProvider } from '@/context/RequestTabsContext';
  */
 const GlobalLayout = () => (
   <RequestTabsProvider>
-    <div className="flex min-h-svh flex-col">
+    <div className="flex h-full w-full flex-col">
       <Navbar />
       <NavigationPanel topBar={<RequestTabsBar />}>
         <Outlet />

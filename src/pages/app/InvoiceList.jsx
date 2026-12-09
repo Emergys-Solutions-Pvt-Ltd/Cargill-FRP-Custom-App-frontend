@@ -90,7 +90,7 @@ const InvoiceList = () => {
   };
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-6 h-[96%]">
       <PageHeader title={t(invoiceModule.titleKey)} subtitle={t('invoiceListSubtitle')}>
         <SearchInput value={searchQuery} onChange={changeSearch} placeholder={t('searchPlaceholder')} />
         <Button text={t('filter')} icon={<FilterAltIcon />} variant="outline" color="cancel" onClick={filters.open} />

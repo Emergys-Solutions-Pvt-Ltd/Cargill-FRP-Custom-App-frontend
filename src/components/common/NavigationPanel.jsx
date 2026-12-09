@@ -124,11 +124,11 @@ const NavigationPanel = ({ topBar, children }) => {
 
   return (
     <NavigationContext.Provider value={setIsHidden}>
-      <SidebarProvider className="min-h-0 flex-1">
+      <SidebarProvider className="h-[calc(100%-56px)]">
         {!isHidden && <NavigationSidebar />}
-        <SidebarInset className="min-w-0 overflow-y-auto">
+        <SidebarInset className="min-w-0  h-full ">
           {topBar}
-          <div className="flex flex-1 flex-col px-7 pt-6 pb-8">{children}</div>
+          <div className="flex h-[calc(100%-42px)]  flex-col px-7 pt-6 pb-1">{children}</div>
         </SidebarInset>
       </SidebarProvider>
     </NavigationContext.Provider>

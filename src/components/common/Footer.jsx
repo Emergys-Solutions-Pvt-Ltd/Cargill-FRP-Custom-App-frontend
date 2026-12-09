@@ -11,7 +11,7 @@ const Footer = () => {
   const { t } = useContext(LanguageContext);
 
   return (
-    <footer className="mt-auto flex items-center justify-center gap-3 pt-8">
+    <footer className=" flex items-center justify-center gap-3 ">
       <Typography variant="bodySmall" className="text-foreground">
         {t('footerCopyright')}
       </Typography>
