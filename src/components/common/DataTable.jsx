@@ -53,8 +53,8 @@ const DataTable = ({
   else if (sortedRows.length === 0) statusMessage = emptyMessage || t('noDataFound');
 
   return (
-    <div className="flex flex-col gap-4">
-      <div className="@container overflow-hidden rounded-lg border border-border bg-card">
+    <div className="flex min-h-0 flex-1 flex-col gap-4">
+      <div className="@container flex min-h-0 flex-col overflow-hidden rounded-lg border border-border bg-card [&_[data-slot=table-container]]:max-h-[60vh] [&_[data-slot=table-container]]:min-h-0 [&_[data-slot=table-container]]:overflow-y-auto">
         <Table>
           <TableHeader>
             <TableRow className="hover:bg-transparent">
@@ -65,7 +65,7 @@ const DataTable = ({
                 return (
                   <TableHead
                     key={column.key}
-                    className={cn('h-11 px-3 uppercase', headerClassName, column.className)}
+                    className={cn('sticky top-0 z-10 h-11 bg-card px-3 uppercase', headerClassName, column.className)}
                     aria-sort={isSorted ? (sort.direction === 'asc' ? 'ascending' : 'descending') : undefined}
                   >
                     {isSortable ? (
