@@ -111,7 +111,6 @@ const InvoiceList = () => {
         columns={columns}
         rows={invoices}
         loading={loading}
-        loadingMessage={t('loadingInvoices')}
         emptyMessage={t('noInvoicesFound')}
         sort={sort}
         onSortChange={changeSort}

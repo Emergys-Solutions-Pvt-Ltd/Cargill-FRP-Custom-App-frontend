@@ -2,6 +2,7 @@ import { useContext } from 'react';
 import { cn } from '@/lib/utils';
 import { LanguageContext } from '@/context/LanguageContext';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { Skeleton } from '@/components/ui/skeleton';
 import { KeyboardArrowDownIcon, KeyboardArrowUpIcon, UnfoldMoreIcon } from '@/components/icons';
 // TODO: swap for the shared Button component once it is available
 import { Button } from '@/components/ui/button';
@@ -10,6 +11,9 @@ import Typography from './Typography';
 import Pagination from './Pagination';
 
 const isEmptyValue = (value) => value === null || value === undefined || value === '';
+
+// Placeholder rows shown while the data loads
+const SKELETON_ROW_COUNT = 6;
 
 const getSortIcon = (isSorted, direction) => {
   if (!isSorted) return UnfoldMoreIcon;
@@ -23,6 +27,7 @@ const getSortIcon = (isSorted, direction) => {
  *               `header` is already-translated text; `render` is optional (default: row[key], or "-")
  *   rows        the current page of data
  *   rowKey      field that identifies a row (default "id")
+ *   loading     true while the rows load: shows shimmering placeholder rows and disables the pagination
  *   pagination  Pagination props (page, limit, totalItems, totalPages, onPageChange, onLimitChange, sizes);
  *               leave it out to hide the footer
  *   headerClassName  extra classes for every header cell (e.g. "normal-case bg-muted" for a plain grey header)
@@ -35,7 +40,6 @@ const DataTable = ({
   rows,
   rowKey = 'id',
   loading = false,
-  loadingMessage,
   emptyMessage,
   pagination,
   headerClassName,
@@ -48,9 +52,7 @@ const DataTable = ({
   const sort = isServerSorted ? { ...serverSort, toggle: onSortChange } : localSorting.sort;
   const sortedRows = isServerSorted ? rows : localSorting.sorted;
 
-  let statusMessage = null;
-  if (loading) statusMessage = loadingMessage || t('loading');
-  else if (sortedRows.length === 0) statusMessage = emptyMessage || t('noDataFound');
+  const isEmpty = !loading && sortedRows.length === 0;
 
   return (
     <div className="flex min-h-0 flex-1 flex-col gap-4">
@@ -90,17 +92,29 @@ const DataTable = ({
             </TableRow>
           </TableHeader>
 
-          <TableBody>
-            {statusMessage ? (
+          <TableBody aria-busy={loading}>
+            {loading &&
+              Array.from({ length: SKELETON_ROW_COUNT }, (_, rowIndex) => (
+                <TableRow key={rowIndex} className="hover:bg-transparent">
+                  {columns.map((column) => (
+                    <TableCell key={column.key} className={cn('h-11 px-3', column.className)}>
+                      {/* animate-shimmer (index.css) overrides the primitive's pulse */}
+                      <Skeleton className="h-4 w-full rounded-[4px] animate-shimmer bg-shimmer" />
+                    </TableCell>
+                  ))}
+                </TableRow>
+              ))}
+            {isEmpty && (
               <TableRow className="hover:bg-transparent">
                 <TableCell colSpan={columns.length} className="p-0">
                   {/* Pinned to the visible width (the card's), so it stays centred in view on wide tables (e.g. 30 CCPP columns) */}
                   <Typography as="div" variant="body" className="sticky left-0 w-[100cqw] py-10 text-center text-muted-foreground">
-                    {statusMessage}
+                    {emptyMessage || t('noDataFound')}
                   </Typography>
                 </TableCell>
               </TableRow>
-            ) : (
+            )}
+            {!loading &&
               sortedRows.map((row) => (
                 <TableRow key={row[rowKey]} className="hover:bg-row-hover">
                   {columns.map((column) => (
@@ -109,8 +123,7 @@ const DataTable = ({
                     </TableCell>
                   ))}
                 </TableRow>
-              ))
-            )}
+              ))}
           </TableBody>
         </Table>
       </div>

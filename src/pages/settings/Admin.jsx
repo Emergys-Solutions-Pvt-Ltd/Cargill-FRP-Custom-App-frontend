@@ -140,7 +140,6 @@ const Admin = () => {
             columns={columns}
             rows={users}
             loading={loading}
-            loadingMessage={t('loadingUsers')}
             emptyMessage={t('noUsersFound')}
             headerClassName="normal-case bg-muted text-muted-foreground"
             pagination={{ page, limit, totalItems, totalPages, onPageChange: setPage, onLimitChange: changePageSize }}
