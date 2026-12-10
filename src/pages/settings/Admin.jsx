@@ -45,7 +45,7 @@ const Admin = () => {
       } finally {
         setLoading(false);
       }
-    }, 250);
+    }, 500);
     return () => clearTimeout(timer);
   }, [searchQuery, page, limit, reloadKey, t]);
 

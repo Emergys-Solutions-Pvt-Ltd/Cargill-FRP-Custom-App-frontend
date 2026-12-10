@@ -51,7 +51,7 @@ const InvoiceList = () => {
       } finally {
         setLoading(false);
       }
-    }, 250);
+    }, 500);
     return () => clearTimeout(timer);
   }, [appId, searchQuery, page, pageSize, sort, filters.applied]);
 
