@@ -50,7 +50,7 @@
   "editUser": "Edit User",
   "deleteUser": "Delete user",
   "confirmDeleteUser": "Delete {name}? Invoices they created and their team history are kept.",
-  "cannotDeleteAdmin": "Admin users cannot be deleted",
+  "cannotDeleteYourself": "You cannot delete yourself",
   "granted": "Granted",
   "noAccess": "No Access",
   "edit": "Edit",
