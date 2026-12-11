@@ -50,7 +50,7 @@
   "editUser": "Editar Usuario",
   "deleteUser": "Eliminar usuario",
   "confirmDeleteUser": "¿Eliminar a {name}? Se conservan las facturas que creó y su historial de equipos.",
-  "cannotDeleteAdmin": "Los usuarios administradores no se pueden eliminar",
+  "cannotDeleteYourself": "No puedes eliminarte a ti mismo",
   "granted": "Otorgado",
   "noAccess": "Sin Acceso",
   "edit": "Editar",

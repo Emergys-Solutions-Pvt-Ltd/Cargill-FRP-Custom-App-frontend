@@ -2,6 +2,7 @@ import { useState, useEffect, useContext } from 'react';
 import { AddIcon, AdminPanelSettingsIcon } from '@/components/icons';
 import { fetchUsers, deleteUsers } from '@/services/rbacService';
 import { LanguageContext } from '@/context/LanguageContext';
+import { AuthContext } from '@/context/AuthContext';
 import PageHeader from '@/components/common/PageHeader';
 import SectionCard from '@/components/common/SectionCard';
 import SearchInput from '@/components/common/SearchInput';
@@ -16,6 +17,7 @@ import UserFormModal from '@/components/users/UserFormModal';
 /** Admin > Access Control: list of platform users with Add / Edit / Delete. */
 const Admin = () => {
   const { t } = useContext(LanguageContext);
+  const { user: currentUser } = useContext(AuthContext);
 
   // Server-side search and paging
   const [searchQuery, setSearchQuery] = useState('');
@@ -75,8 +77,8 @@ const Admin = () => {
     setPage(1);
   };
 
-  // Admins (including the signed-in user) cannot be deleted
-  const isAdminUser = (user) => user.role === 'Admin';
+  // Admins cannot delete themselves; the signed-in admin always remains, so the last admin is never deleted
+  const isCurrentUser = (user) => user.id === currentUser?.userId;
 
   const columns = [
     { key: 'role', header: t('userRole'), sortable: false, render: (user) => t(user.role === 'Admin' ? 'roleAdmin' : 'roleUser') },
@@ -106,8 +108,8 @@ const Admin = () => {
               label: t('delete'),
               onClick: () => setDeleting(user),
               isDestructive: true,
-              disabled: isAdminUser(user),
-              title: isAdminUser(user) ? t('cannotDeleteAdmin') : undefined,
+              disabled: isCurrentUser(user),
+              title: isCurrentUser(user) ? t('cannotDeleteYourself') : undefined,
             },
           ]}
         />
