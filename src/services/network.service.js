@@ -6,6 +6,12 @@ export const apiClient = axios.create({
   timeout: 5000,
 });
 
+// Local UI work without a backend: VITE_USE_MOCK_API=true answers every call from sample data (src/mocks).
+// Read straight from import.meta.env so that, when it's off, the mock code is left out of the build.
+if (import.meta.env.VITE_USE_MOCK_API === 'true') {
+  apiClient.defaults.adapter = async (config) => (await import('../mocks/mockApi')).mockAdapter(config);
+}
+
 // Send the signed-in user's token with every call
 apiClient.interceptors.request.use((config) => {
   const token = storageService.get('token');
