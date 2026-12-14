@@ -14,12 +14,17 @@ const toUser = (apiUser) => ({
   role: ROLE_FROM_API[apiUser.role] ?? apiUser.role,
 });
 
+// Users page column key → backend sort key
+const SORT_KEY_TO_API = { name: 'userName', email: 'email', role: 'role' };
+
 /**
- * One page of users: POST /rbac/get-users { page, pageSize, globalSearch }. globalSearch matches the start of
- * words in name, email, phone and role. Returns { users, pagination: { total, page, pageSize, totalPages, ... } }.
+ * One page of users: POST /rbac/get-users { page, pageSize, globalSearch, sort }. globalSearch matches the start of
+ * words in name, email, phone and role. `sort` is { column, direction } (no column: backend default order).
+ * Returns { users, pagination: { total, page, pageSize, totalPages, ... } }.
  */
-export const fetchUsers = async ({ page, pageSize, globalSearch }) => {
-  const response = await apiClient.post('/rbac/get-users', { page, pageSize, globalSearch });
+export const fetchUsers = async ({ page, pageSize, globalSearch, sort }) => {
+  const apiSort = sort.column ? [{ col: SORT_KEY_TO_API[sort.column], dir: sort.direction }] : [];
+  const response = await apiClient.post('/rbac/get-users', { page, pageSize, globalSearch, sort: apiSort });
   const { users, pagination } = response.data.data;
   return { users: users.map(toUser), pagination };
 };
@@ -39,14 +44,15 @@ export const addUser = async ({ role, name, email, mobileNumber }) => {
 };
 
 /**
- * POST /rbac/edit-user (email is not editable here). The backend refuses an admin changing their own role (422)
- * and demoting the last admin (409); its message is shown. Returns the backend message.
+ * POST /rbac/edit-user. The backend refuses an admin changing their own role or email (422) and demoting the
+ * last admin (409); its message is shown. Returns the backend message.
  */
-export const updateUser = async ({ id, role, name, mobileNumber }) => {
+export const updateUser = async ({ id, role, name, email, mobileNumber }) => {
   const response = await apiClient.post('/rbac/edit-user', {
     userId: id,
     roleCode: ROLE_TO_API[role],
     userName: name.trim(),
+    email: email.trim(),
     phoneNo: mobileNumber.trim(),
   });
   return response.data.message;
