@@ -13,16 +13,18 @@ import ActionMenu from '@/components/common/ActionMenu';
 import ConfirmDialog from '@/components/common/ConfirmDialog';
 import showToast from '@/components/common/showToast';
 import UserFormModal from '@/components/users/UserFormModal';
+import { NO_SORT, toggleSort } from '@/utils/sortUtils';
 
 /** Admin > Access Control: list of platform users with Add / Edit / Delete. */
 const Admin = () => {
   const { t } = useContext(LanguageContext);
   const { user: currentUser } = useContext(AuthContext);
 
-  // Server-side search and paging
+  // Server-side search, sorting and paging
   const [searchQuery, setSearchQuery] = useState('');
   const [page, setPage] = useState(1);
   const [limit, setLimit] = useState(10);
+  const [sort, setSort] = useState(NO_SORT);
 
   const [users, setUsers] = useState([]);
   const [totalItems, setTotalItems] = useState(0);
@@ -38,7 +40,7 @@ const Admin = () => {
     const timer = setTimeout(async () => {
       setLoading(true);
       try {
-        const { users: pageUsers, pagination } = await fetchUsers({ page, pageSize: limit, globalSearch: searchQuery });
+        const { users: pageUsers, pagination } = await fetchUsers({ page, pageSize: limit, globalSearch: searchQuery, sort });
         setUsers(pageUsers);
         setTotalItems(pagination.total);
         setTotalPages(Math.max(pagination.totalPages, 1));
@@ -49,7 +51,7 @@ const Admin = () => {
       }
     }, 500);
     return () => clearTimeout(timer);
-  }, [searchQuery, page, limit, reloadKey, t]);
+  }, [searchQuery, page, limit, sort, reloadKey, t]);
 
   const reloadUsers = () => setReloadKey((k) => k + 1);
 
@@ -77,15 +79,19 @@ const Admin = () => {
     setPage(1);
   };
 
+  const changeSort = (columnKey) => {
+    setSort((current) => toggleSort(current, columnKey));
+    setPage(1);
+  };
+
   // Admins cannot delete themselves; the signed-in admin always remains, so the last admin is never deleted
   const isCurrentUser = (user) => user.id === currentUser?.userId;
 
   const columns = [
-    { key: 'role', header: t('userRole'), sortable: false, render: (user) => t(user.role === 'Admin' ? 'roleAdmin' : 'roleUser') },
+    { key: 'role', header: t('userRole'), render: (user) => t(user.role === 'Admin' ? 'roleAdmin' : 'roleUser') },
     {
       key: 'name',
       header: t('userName'),
-      sortable: false,
       render: (user) => (
         <span className="flex items-center gap-2">
           <Avatar name={user.name} isAdmin={user.role === 'Admin'} />
@@ -93,7 +99,7 @@ const Admin = () => {
         </span>
       ),
     },
-    { key: 'email', header: t('userEmail'), sortable: false },
+    { key: 'email', header: t('userEmail') },
     { key: 'mobileNumber', header: t('mobileNumber'), sortable: false },
     {
       key: 'actions',
@@ -143,6 +149,8 @@ const Admin = () => {
             rows={users}
             loading={loading}
             emptyMessage={t('noUsersFound')}
+            sort={sort}
+            onSortChange={changeSort}
             headerClassName="normal-case bg-muted text-muted-foreground"
             pagination={{ page, limit, totalItems, totalPages, onPageChange: setPage, onLimitChange: changePageSize }}
           />
@@ -154,6 +162,7 @@ const Admin = () => {
         open={isAddUserOpen || editing !== null}
         onOpenChange={closeUserModal}
         user={editing}
+        isOwnAccount={editing !== null && isCurrentUser(editing)}
         onSaved={reloadUsers}
       />
 

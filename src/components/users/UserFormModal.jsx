@@ -19,11 +19,12 @@ const toFormValues = (user) =>
 /**
  * Add / Edit user modal (Figma): User Role, User Name*, Email*, Mobile Number.
  * Add mode (`user` is null): empty form, "Add" enabled once role, name and a valid email are filled.
- * Edit mode (`user` given): prefilled, email locked, "Save" enabled once something changed.
+ * Edit mode (`user` given): prefilled, "Save" enabled once something changed and the form is valid.
+ * `isOwnAccount` locks the email: admins can't change their own sign-in email.
  * Email and mobile number errors show after the field is left. On success a translated message is shown
  * and `onSaved` is called. Give it a `key` per user so the form restarts for each one.
  */
-const UserFormModal = ({ open, onOpenChange, user = null, onSaved }) => {
+const UserFormModal = ({ open, onOpenChange, user = null, isOwnAccount = false, onSaved }) => {
   const { t } = useContext(LanguageContext);
   const isEditMode = user !== null;
   const [initialValues] = useState(() => toFormValues(user));
@@ -36,7 +37,7 @@ const UserFormModal = ({ open, onOpenChange, user = null, onSaved }) => {
     { label: t('roleAdmin'), value: 'Admin' },
   ];
 
-  const isEmailInvalid = !isEditMode && formValues.email.trim() !== '' && !isValidEmail(formValues.email);
+  const isEmailInvalid = formValues.email.trim() !== '' && !isValidEmail(formValues.email);
   const isMobileNumberInvalid = formValues.mobileNumber.trim() !== '' && !isValidMobileNumber(formValues.mobileNumber);
   const isFormValid =
     formValues.role !== '' &&
@@ -110,7 +111,7 @@ const UserFormModal = ({ open, onOpenChange, user = null, onSaved }) => {
             onChange={updateField('email')}
             onBlur={markTouched('email')}
             aria-invalid={Boolean(emailError)}
-            disabled={isEditMode}
+            disabled={isOwnAccount}
             placeholder={t('enter')}
             className="w-full"
           />
