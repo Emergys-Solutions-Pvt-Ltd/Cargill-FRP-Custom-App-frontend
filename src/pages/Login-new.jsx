@@ -20,9 +20,10 @@ const Login = () => {
     setError('');
     setIsLoading(true);
     try {
-      const loggedInUser = await login('', '', true);
+      const loggedInUser = await login();
       navigate(getDefaultRoute(loggedInUser), { replace: true });
-    } catch {
+    } catch (error) {
+      console.error('Login failed', error);
       setError(t('loginFailed'));
     } finally {
       setIsLoading(false);

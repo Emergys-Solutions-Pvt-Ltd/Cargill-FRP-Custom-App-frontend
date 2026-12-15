@@ -19,10 +19,11 @@ export default defineConfig(({ mode }) => {
       // Invoice Processing uses 5173 / 4000, so both apps can run side by side
       port: 5174,
       proxy: {
-        // Forward API calls (and signed PDF links) to the Express backend
+        // Forward API calls to the Express backend, which serves them without the /api prefix
         '/api': {
-          target: env.VITE_API_PROXY_TARGET || 'http://localhost:4200',
+          target: env.VITE_API_PROXY_TARGET || 'http://localhost:3000',
           changeOrigin: true,
+          rewrite: (path) => path.replace(/^\/api/, ''),
         },
       },
     },
