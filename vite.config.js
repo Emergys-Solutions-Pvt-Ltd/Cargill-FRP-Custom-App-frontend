@@ -10,9 +10,10 @@ export default defineConfig(({ mode }) => {
   return {
     plugins: [react(), tailwindcss()],
     resolve: {
-      alias: {
-        '@': path.resolve(import.meta.dirname, './src'),
-      },
+      alias: [
+        { find: '@', replacement: path.resolve(import.meta.dirname, './src') },
+        {'find': /^react-remove-scroll$/, 'replacement': path.resolve(import.meta.dirname, './src/lib/removeScroll.jsx')}
+      ]
     },
     server: {
       // Invoice Processing uses 5173 / 4000, so both apps can run side by side
