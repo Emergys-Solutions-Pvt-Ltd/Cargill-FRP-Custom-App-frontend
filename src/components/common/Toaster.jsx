@@ -1,4 +1,5 @@
-import { ToastContainer, Slide } from 'react-toastify';
+// The unstyled entry adds no <style> tag, which a strict CSP blocks; its CSS is imported in main.jsx
+import { ToastContainer, Slide } from 'react-toastify/unstyled';
 
 // Replaces react-toastify's default classes, so only the Figma pill styles apply
 // Figma: 251 x 32, 10px radius, 16px side padding. min-w lets longer (e.g. Spanish) messages grow.
