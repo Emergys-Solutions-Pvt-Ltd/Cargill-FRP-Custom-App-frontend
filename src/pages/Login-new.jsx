@@ -7,6 +7,7 @@ import Button from '../components/common/Button';
 import Footer from '../components/common/Footer';
 import cargillLogo from '../assets/cargill_logo.svg';
 import loginBackgroundImage from '../assets/HonyImageLoginPng.png';
+import { signInWithSso } from '../services/sso.service';
 
 const Login = () => {
   const { login, getDefaultRoute } = useContext(AuthContext);
@@ -20,6 +21,9 @@ const Login = () => {
     setError('');
     setIsLoading(true);
     try {
+      // Without a Microsoft session this goes to the Microsoft sign-in page, so stop here
+      const isSsoSignedIn = await signInWithSso();
+      if (!isSsoSignedIn) return;
       const loggedInUser = await login();
       navigate(getDefaultRoute(loggedInUser), { replace: true });
     } catch (error) {
