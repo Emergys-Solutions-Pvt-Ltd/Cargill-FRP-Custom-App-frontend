@@ -21,7 +21,7 @@ export default defineConfig(({ mode }) => {
       proxy: {
         // Forward API calls to the Express backend, which serves them without the /api prefix
         '/api': {
-          target: env.VITE_API_PROXY_TARGET || 'http://localhost:3000',
+          target: env.VITE_API_BASE_URL || 'http://localhost:3000',
           changeOrigin: true,
           rewrite: (path) => path.replace(/^\/api/, ''),
         },

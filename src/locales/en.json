@@ -232,6 +232,8 @@
   "loginAdMessage": "This portal doesn't require username and password and uses Active Directory ID for Authentication. Kindly press the below button using your work system.",
   "login": "Login",
   "loginFailed": "Login failed. Please try again.",
+  "sessionExpiredInactivity": "Your session has expired due to inactivity.",
+  "sessionNoLongerValid": "Your session is no longer valid. Please sign in again.",
   "receivedEmail": "Received Email",
   "emailTo": "To:",
   "emailCc": "Cc:",

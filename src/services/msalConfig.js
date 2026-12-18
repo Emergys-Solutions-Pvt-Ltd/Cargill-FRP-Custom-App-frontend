@@ -1,15 +1,15 @@
 import { getEnvVar } from '../utils/checkEnv.utils';
 
-// Microsoft Entra ID (Azure AD) settings for SSO. All values come from the VITE_MSAL_* variables in .env.
-const clientId = getEnvVar('VITE_MSAL_CLIENT_ID');
-const tenantId = getEnvVar('VITE_MSAL_TENANT_ID');
+// Microsoft Entra ID (Azure AD) settings for SSO. All values come from the VITE_MSAL_*_DEV variables in .env.
+const clientId = getEnvVar('VITE_MSAL_CLIENT_ID_DEV');
+const tenantId = getEnvVar('VITE_MSAL_TENANT_ID_DEV');
 
 export const msalConfig = {
   auth: {
     clientId,
     authority: `https://login.microsoftonline.com/${tenantId}`,
-    redirectUri: getEnvVar('VITE_MSAL_REDIRECT_URI', window.location.origin),
-    postLogoutRedirectUri: getEnvVar('VITE_MSAL_POST_LOGOUT_REDIRECT_URI', window.location.origin),
+    redirectUri: getEnvVar('VITE_MSAL_REDIRECT_URI_DEV', window.location.origin),
+    postLogoutRedirectUri: getEnvVar('VITE_MSAL_POST_LOGOUT_REDIRECT_URI_DEV', window.location.origin),
   },
   // localStorage keeps the sign-in across tabs and browser restarts
   cache: { cacheLocation: 'localStorage' },
@@ -21,7 +21,7 @@ export const loginRequest = {
 };
 
 // Scope of the access token for the backend API; until it is set, User.Read is used
-const apiScope = getEnvVar('VITE_MSAL_API_SCOPE');
+const apiScope = getEnvVar('VITE_MSAL_API_SCOPE_DEV');
 export const tokenRequest = {
   scopes: apiScope ? [apiScope] : ['User.Read'],
 };

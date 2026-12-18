@@ -1,5 +1,8 @@
-import React, { createContext, useState } from 'react';
+import React, { createContext, useCallback, useState } from 'react';
 import { authService } from '../services/auth.service';
+import { storageService } from '../services/storage.service';
+import { signOutOfSso } from '../services/sso.service';
+import { useInactivityTimeout, clearSessionExpiry } from '../hooks/useInactivityTimeout';
 import { APPS } from '../utils/appHelper';
 
 export const AuthContext = createContext();
@@ -10,14 +13,25 @@ export const AuthProvider = ({ children }) => {
 
   const login = async () => {
     const loggedInUser = await authService.login();
+    clearSessionExpiry();
     setUser(loggedInUser);
     return loggedInUser;
   };
 
-  const logout = () => {
+  // Signs out of the app, and of Microsoft too when SSO is on (the browser goes to the Microsoft sign-out page)
+  const logout = useCallback(() => {
+    signOutOfSso();
     authService.logout();
+    clearSessionExpiry();
     setUser(null);
-  };
+  }, []);
+
+  // 30 minutes without activity: sign out; the Login page then says why
+  const handleInactivityTimeout = useCallback(() => {
+    storageService.set('signOutReason', 'sessionExpiredInactivity');
+    logout();
+  }, [logout]);
+  useInactivityTimeout(Boolean(user), handleInactivityTimeout);
 
   // Roles from the backend: 'sysadmin' sees only the Admin panel, 'user' sees all three apps
   const isAdminUser = (target) => target?.role?.toLowerCase() === 'sysadmin';

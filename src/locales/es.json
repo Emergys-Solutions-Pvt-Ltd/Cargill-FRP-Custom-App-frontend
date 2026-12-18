@@ -232,6 +232,8 @@
   "loginAdMessage": "Este portal no requiere usuario ni contraseña y utiliza su ID de Active Directory para la autenticación. Presione el botón a continuación desde su equipo de trabajo.",
   "login": "Iniciar sesión",
   "loginFailed": "No se pudo iniciar sesión. Inténtelo de nuevo.",
+  "sessionExpiredInactivity": "Su sesión ha expirado por inactividad.",
+  "sessionNoLongerValid": "Su sesión ya no es válida. Inicie sesión de nuevo.",
   "receivedEmail": "Correo Recibido",
   "emailTo": "Para:",
   "emailCc": "CC:",

@@ -1,4 +1,4 @@
-import { useContext, useState } from 'react';
+import { useContext, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { AuthContext } from '../context/AuthContext';
 import { LanguageContext } from '../context/LanguageContext';
@@ -7,7 +7,14 @@ import Button from '../components/common/Button';
 import Footer from '../components/common/Footer';
 import cargillLogo from '../assets/cargill_logo.svg';
 import loginBackgroundImage from '../assets/HonyImageLoginPng.png';
-import { signInWithSso } from '../services/sso.service';
+import showToast from '../components/common/showToast';
+import { storageService } from '../services/storage.service';
+import {
+  signInWithSso,
+  clearSsoSession,
+  consumeSsoSignInReturn,
+  isSigningOutOfSso,
+} from '../services/sso.service';
 
 const Login = () => {
   const { login, getDefaultRoute } = useContext(AuthContext);
@@ -28,11 +35,28 @@ const Login = () => {
       navigate(getDefaultRoute(loggedInUser), { replace: true });
     } catch (error) {
       console.error('Login failed', error);
-      setError(t('loginFailed'));
+      // Denied (or failed): forget the Microsoft session too, so the next Login starts over
+      await clearSsoSession();
+      setError(typeof error === 'string' ? error : t('loginFailed'));
     } finally {
       setIsLoading(false);
     }
   };
+
+  useEffect(() => {
+    // Signed out by an inactivity timeout or an invalid session: say why. Not while
+    // still leaving for the Microsoft sign-out page, which would hide the message.
+    const signOutReason = storageService.get('signOutReason');
+    if (signOutReason && !isSigningOutOfSso()) {
+      storageService.remove('signOutReason');
+      showToast(t(signOutReason));
+    }
+
+    // Back from the Microsoft sign-in page: carry on with the login without another click
+    if (consumeSsoSignInReturn()) handleLogin();
+    // Only when the page opens: a language switch (new t) must not show the message or log in again
+    // oxlint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   return (
     <main className="flex min-h-screen flex-col gap-4 bg-background p-4 md:flex-row">
